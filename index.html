@@ -1,250 +1,234 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Painel - Nível de Serviço</title>
-<meta name="theme-color" content="#642A90">
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#52227a">
+<meta name="color-scheme" content="light">
+<title>Nível de Serviço — Repaginação (demonstração)</title>
+<meta name="description" content="Nível de Serviço do B2C Suporte por dia, semana e mês — modelo da repaginação, com números fictícios.">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Nível de Serviço">
+<meta property="og:title" content="Nível de Serviço · Repaginação">
+<meta property="og:description" content="B2C, Manobra e COE por dia, semana e mês — modelo com números fictícios.">
+<meta property="og:url" content="https://vivo61991-tech.github.io/co_ns_servico/">
+<meta property="og:image" content="https://vivo61991-tech.github.io/co_ns_servico/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nível de Serviço: gráfico de recebidas com a linha do NS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Nível de Serviço · Repaginação">
+<meta name="twitter:description" content="B2C, Manobra e COE por dia, semana e mês — modelo com números fictícios.">
+<meta name="twitter:image" content="https://vivo61991-tech.github.io/co_ns_servico/og-image.png">
 <style>
 :root{
-  /* paleta da empresa */
-  --roxo:#642A90; --verdeB:#99CC33; --laranja:#FF9901; --rosa:#EC357D; --azulB:#0164C9;
-  /* tons do roxo (cor principal) */
+  --roxo:#642A90; --verdeB:#99CC33; --laranja:#FF9901; --rosa:#EC357D;
   --p50:#f6f1fa; --p100:#ebe0f4; --p200:#d5bfe7; --p300:#b48fd3; --p500:#8549b5; --p700:#642A90; --p800:#52227a; --p900:#3a1658;
-  --brand:var(--p700); --brand-ink:#fff; --accent:var(--p700);
   --bg:#f5f3f8; --card:#fff; --ink:#1f1530; --ink2:#5b5068; --ink3:#9a90a8; --line:#e6e0ee;
-  /* status: verde / laranja / rosa da paleta */
-  --verde:var(--verdeB); --amarelo:var(--laranja); --vermelho:var(--rosa); --azul:var(--azulB);
   --ok:#5f8a12; --okbg:#eef7dc; --warn:#b36800; --warnbg:#fff1dc; --bad:#c41a60; --badbg:#fde6ef;
-  --calc:var(--azulB); --calcbg:#e2eefb; --user:var(--p700); --userbg:var(--p100);
-  --bar1:var(--p100); --bar2:var(--p300); --bar3:var(--p700);
-  --r:14px; --sh:0 1px 2px rgba(58,22,88,.06),0 6px 18px rgba(58,22,88,.06);
-  --safe-b: env(safe-area-inset-bottom, 0px);
-}
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#140c1d; --card:#1f1530; --ink:#efe9f6; --ink2:#bdb1cc; --ink3:#7d7190; --line:#352849;
-    --brand:var(--p800); --accent:var(--p500);
-    --ok:#b6e05a; --okbg:#253312; --warn:#ffb347; --warnbg:#3a2608; --bad:#ff6fa5; --badbg:#3f1226;
-    --calc:#5fa8ff; --calcbg:#0d2747; --user:#d3b5f0; --userbg:#3a2356;
-    --bar1:#3a2356; --bar2:#8549b5; --bar3:#d5bfe7; --sh:none; --azul:#3d8fe6; }
+  --r:16px; --sh:0 1px 2px rgba(58,22,88,.06),0 6px 18px rgba(58,22,88,.06);
+  --w:560px; --safe-b:env(safe-area-inset-bottom,0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(135deg,var(--p800),var(--p700) 60%,var(--p500));color:#fff;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;display:flex;align-items:center;gap:10px}
-header h1{font-size:17px;margin:0;font-weight:650;letter-spacing:.2px;flex:1}
-header .ver{font-size:11px;opacity:.6}
-main{padding:12px 12px calc(84px + var(--safe-b));max-width:760px;margin:0 auto}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:var(--safe-b)}
-nav button{flex:1;border:0;background:none;color:var(--ink3);padding:10px 4px 12px;font:600 12px system-ui;display:flex;flex-direction:column;align-items:center;gap:3px}
-nav button svg{width:22px;height:22px}
-nav button.on{color:var(--accent)}
-.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:12px;border:1px solid var(--line)}
-.card h2{font-size:14px;margin:0 0 10px;color:var(--ink2);font-weight:650;text-transform:uppercase;letter-spacing:.4px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 16px;font:650 15px system-ui;background:var(--accent);color:#fff;width:100%;cursor:pointer}
-.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.danger{background:var(--bad)}
-.btn:disabled{opacity:.45}
-.row{display:flex;gap:10px}
-.row>*{flex:1}
-.muted{color:var(--ink2)} .small{font-size:12.5px}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;box-shadow:var(--sh)}
-.kpi .l{font-size:12px;color:var(--ink2)} .kpi .v{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;margin-top:2px}
-.kpi .s{font-size:12px;color:var(--ink3);margin-top:2px}
-.pill{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11.5px;font-weight:650}
-.pill.VERDE{background:var(--okbg);color:var(--ok)} .pill.AMARELO{background:var(--warnbg);color:var(--warn)} .pill.VERMELHO{background:var(--badbg);color:var(--bad)}
-select{font:inherit;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.chart svg{width:100%;height:auto;display:block;touch-action:manipulation}
-.chart .cap{font-size:12.5px;color:var(--ink2);min-height:18px;margin-top:6px;font-variant-numeric:tabular-nums}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible{outline:2px solid var(--p500);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--w);margin:0 auto}
+
+/* topo */
+header{position:sticky;top:0;z-index:10;background:linear-gradient(135deg,var(--p800),var(--p700) 60%,var(--p500));color:#fff;padding:calc(12px + env(safe-area-inset-top,0px)) 14px 0}
+.hrow{display:flex;align-items:center;gap:10px}
+.ib{width:38px;height:38px;border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none;color:#fff}
+.ib:active{background:rgba(255,255,255,.26)}
+.ib svg{width:19px;height:19px}
+h1{font-size:17px;margin:0;font-weight:650;flex:1;display:flex;align-items:center;gap:8px}
+h1 small{font-size:10px;font-weight:700;letter-spacing:.6px;background:rgba(255,255,255,.18);border-radius:6px;padding:2px 6px}
+.tabs{display:flex;gap:4px;margin-top:12px}
+.tabs button[hidden]{display:none}
+.tabs button{flex:1;text-align:center;font-weight:650;font-size:14px;padding:10px 0 11px;color:rgba(255,255,255,.72);border-bottom:3px solid transparent;transition:color .2s,border-color .2s}
+.tabs button.on{color:#fff;border-bottom-color:#fff}
+.sub{position:sticky;top:calc(105px + env(safe-area-inset-top,0px));z-index:9;background:var(--card);border-bottom:1px solid var(--line)}
+.sub .wrap{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.seg{display:flex;background:var(--p50);border:1px solid var(--p100);border-radius:12px;padding:3px}
+.seg button{flex:1;text-align:center;font-size:13px;font-weight:650;color:var(--p700);padding:6px 0;border-radius:9px;white-space:nowrap;transition:background .2s,color .2s}
+.seg.frsel{margin:0 0 10px}
+.seg button.on{background:var(--p700);color:#fff}
+.seg button small{display:block;font-size:10px;font-weight:500;opacity:.75;margin-top:-1px}
+
+main{padding:12px 12px calc(142px + var(--safe-b))}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:14px;margin-bottom:12px}
+.anima .card{animation:surge .35s ease-out both}
+.anima .card:nth-child(2){animation-delay:.05s} .anima .card:nth-child(3){animation-delay:.1s}
+@keyframes surge{from{opacity:0;transform:translateY(6px)}}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.ch h2{font-size:13px;margin:0;color:var(--p700);letter-spacing:.4px;text-transform:uppercase;flex:1}
+.tag{display:inline-block;text-transform:none;letter-spacing:0;font-size:10.5px;font-weight:700;color:var(--p700);background:var(--p50);border:1px solid var(--p100);border-radius:99px;padding:0 7px;margin-left:6px;vertical-align:1px}
+.lbl{font-size:11px;font-weight:700;color:var(--ink3);letter-spacing:.4px;text-transform:uppercase}
+
+/* navegação do período */
+.nav{display:flex;align-items:center;gap:6px;min-width:0}
+.nav .a{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--p700);flex:none}
+.nav .a:disabled{color:var(--ink3);opacity:.45;cursor:default}
+.nav .d{font-weight:700;font-size:14px;min-width:112px;text-align:center;line-height:1.25}
+.nav .d small{display:block;font-weight:500;font-size:11px;color:var(--ink3)}
+.chip{font-size:12px;font-weight:650;color:var(--p700);background:var(--p50);border:1px solid var(--p100);border-radius:999px;padding:6px 10px;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.chip.on{background:var(--p700);color:#fff;border-color:var(--p700)}
+.wdbox{position:relative;margin-left:auto}
+.menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(58,22,88,.18);padding:6px;min-width:180px}
+.menu button{display:flex;width:100%;justify-content:space-between;align-items:center;padding:9px 10px;border-radius:9px;font-size:14px;font-weight:550}
+.menu button:hover{background:var(--p50)}
+.menu button.on{color:var(--p700);font-weight:700}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+
+/* NS do período */
+.hero{display:flex;align-items:flex-end;gap:12px;margin:2px 0 8px}
+.big{font-size:44px;font-weight:750;letter-spacing:-1.2px;line-height:1}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.ok{color:var(--ok);background:var(--okbg)} .warn{color:var(--warn);background:var(--warnbg)} .bad{color:var(--bad);background:var(--badbg)}
+.up{color:var(--ok)} .dn{color:var(--bad)} .neu{color:var(--ink3)}
+.vs{font-size:13px;color:var(--ink2);margin-top:6px}
+.mtrack{position:relative;height:8px;border-radius:99px;background:var(--p50)}
+.mfill{position:absolute;left:0;top:0;bottom:0;border-radius:99px;transition:width .45s ease,background .3s}
+.mmark{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.mleg{position:relative;height:16px;font-size:11px;color:var(--ink3);margin-top:5px}
+.mleg span{position:absolute;top:0}
+.divi{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}
+.divi>.lbl{margin-bottom:6px;display:flex;justify-content:space-between}
+svg.chart{display:block;width:100%;height:auto;overflow:visible}
+svg.chart .col{cursor:pointer}
+.anima .bar{animation:cresce .55s cubic-bezier(.2,.8,.2,1) both;transform-box:fill-box;transform-origin:bottom}
+@keyframes cresce{from{transform:scaleY(0)}}
+.leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:var(--ink2);margin-top:6px}
+.leg i.hch{background:repeating-linear-gradient(45deg,#b48fd3 0 2.5px,#fff 2.5px 4.5px);border:1px solid #b48fd3}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.hint{font-size:11.5px;color:var(--ink3);margin-top:6px}
+.stats{display:flex;justify-content:space-between;align-items:stretch}
+.stats .st{flex:1;text-align:center;padding:0 4px}
+.stats .st+.st{border-left:1px solid var(--line)}
+.st .k{font-size:11px;color:var(--ink3);font-weight:600}
+.st .v{font-size:19px;font-weight:720;letter-spacing:-.3px}
+.st .x{font-size:11.5px;font-weight:650}
+
+/* composição */
+.stack{display:flex;height:14px;border-radius:99px;overflow:hidden;gap:2px;margin:6px 0 10px}
+.stack span{display:block;height:100%;transition:width .45s ease}
+.mtri{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0 4px}
+.mtri .mb{background:var(--p50);border-radius:12px;padding:8px 8px 9px;text-align:center}
+.mtri .k{font-size:11px;font-weight:700;color:var(--ink3)}
+.mtri .v{font-size:18px;font-weight:750;letter-spacing:-.3px}
+.mtri .x{font-size:11.5px;font-weight:650;margin-bottom:4px}
+.mtri small{font-size:11px;color:var(--ink3)}
+.mtri .pill{font-size:10.5px;padding:2px 7px}
+.rowc .nsx{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.rowc .nsx small,.mt small.vv{font-size:11px;font-weight:650}
+.mt small.vv{display:block;margin-top:2px}
+.mt.ser td{padding-top:6px;padding-bottom:6px}
+.rowc{display:grid;grid-template-columns:12px 1fr auto auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line);width:100%;text-align:left}
+.stack+.rowc{border-top:0}
+.rowc .dot{width:10px;height:10px;border-radius:3px}
+.rowc .n{font-weight:650}
+.rowc .n small{display:block;font-weight:500;color:var(--ink3);font-size:11.5px}
+.rowc .q{font-weight:700;text-align:right}
+.rowc .q small{display:block;font-weight:500;color:var(--ink3);font-size:11.5px}
+.go{color:var(--p300);display:grid}
+.sec{margin-top:14px}
+.sec:first-of-type{margin-top:0}
+.sec .lbl{display:flex;justify-content:space-between}
+.foot{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:var(--p50);border-radius:12px;font-size:13px;width:100%;text-align:left}
+.foot b{color:var(--p700)}
+.foot small{color:var(--ink2)}
+.note{font-size:12px;color:var(--ink2);background:var(--p50);border-radius:10px;padding:8px 10px;margin-top:10px}
+
+/* tabelas */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font-size:11px;color:var(--ink3);text-align:right;font-weight:700;padding:0 6px 6px;letter-spacing:.3px}
+th:first-child,td:first-child{text-align:left}
+td{padding:8px 6px;text-align:right;border-top:1px solid var(--line)}
+td small{color:var(--ink3);font-size:11px}
+td small.ate2{display:block;line-height:1.1}
+td.dz{font-size:12px;color:var(--ink2);white-space:nowrap}
+td.dz.parc{color:var(--warn);font-weight:800}
+td.vr{font-size:12px;white-space:nowrap}
+th,td{padding-left:4px;padding-right:4px}
+tbody tr[data-i]{cursor:pointer}
+tbody tr[data-i]:hover td{background:#fbf9fd}
+tr.sel td,tr.sel:hover td{background:var(--p50);font-weight:700}
+tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--p700)}
+.mt td:first-child{color:var(--ink2)}
+.footer{font-size:11.5px;color:var(--ink3);text-align:center;padding:4px 0 10px}
+
+/* menu de baixo */
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--card);border-top:1px solid var(--line);padding-bottom:var(--safe-b)}
+.bnav .wrap{display:flex}
+.bnav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--ink3);padding:9px 0 12px;font-weight:600}
+.bnav button.on{color:var(--p700)}
+.bnav svg{width:21px;height:21px}
+.btn{display:block;width:100%;background:var(--p700);color:#fff;border-radius:12px;padding:11px 14px;font-weight:700;font-size:14px;text-align:center;margin-top:8px}
+.btn.sec{background:var(--p50);color:var(--p700);border:1px solid var(--p100)}
+.btn:disabled{opacity:.5;cursor:default}
+.sheet.shr{max-width:560px;max-height:92vh;overflow:auto}
+.shr .shtop{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.shr .shtop h3{flex:1;margin:0;font-size:17px}
+.shr .shx{border:1px solid var(--line);border-radius:99px;height:32px;padding:0 11px;font-weight:650;font-size:13px;color:var(--ink2)}
+.shprev{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);max-height:46vh;overflow-y:auto}
+.shprev img{display:block;width:100%;height:auto}
+.shrow{display:flex;gap:8px;margin:4px 0 12px}.shrow .btn{margin-top:8px}
+.shtabs{margin-bottom:8px}
+.shmodo{margin:6px 0 8px}
+.shmsg{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--p50);border-radius:12px;padding:10px 12px;margin:0;max-height:30vh;overflow:auto}
+.shteams{background:#fff;color:#1f1530;border:1px solid var(--line);border-radius:12px;padding:6px 12px;max-height:30vh;overflow:auto;font-size:13px}
+.fab{position:fixed;right:max(16px,calc((100% - var(--w))/2 + 16px));bottom:calc(76px + var(--safe-b));z-index:7;width:54px;height:54px;border-radius:50%;border:0;background:var(--p700);color:#fff;box-shadow:0 6px 18px rgba(58,22,88,.38);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.fab svg{width:23px;height:23px}
+.fab:active{transform:scale(.94)}
+.ib:disabled{opacity:.35;cursor:default}
+.ib:disabled:active{background:rgba(255,255,255,.14)}
+.toast{z-index:60;position:fixed;left:50%;bottom:calc(142px + var(--safe-b));transform:translateX(-50%) translateY(10px);background:var(--p900);color:#fff;font-size:13px;padding:10px 14px;border-radius:12px;opacity:0;pointer-events:none;transition:.25s;z-index:30;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+/* ---- Atualização das bases: faixa fina no topo; só sinaliza, abre o detalhe ao tocar ---- */
+.banner.small{font-size:12.5px;padding:8px 12px}
+.bstrip{border-radius:10px;margin:0 0 10px;overflow:hidden;background:var(--okbg);color:var(--ok)}
+.bstrip.warn{background:var(--warnbg);color:var(--warn)}
+.bstrip>button{display:flex;align-items:center;gap:7px;width:100%;height:28px;padding:0 10px;font-size:12px;font-weight:700;text-align:left}
+.bstrip .ic{width:15px;height:15px;flex:none;display:block}
+.bstrip .tx{flex:1}
+.bstrip .ate{font-size:11.5px;font-weight:600;opacity:.85;white-space:nowrap}
+.bstrip .det .pub{font-size:12px;color:var(--ink2);padding:6px 0 4px;border-bottom:1px solid var(--line);margin-bottom:2px}
+.bstrip .det .pub+.base{border-top:0}
+.bstrip .cnt{font-variant-numeric:tabular-nums;font-weight:800;background:rgba(255,255,255,.65);border-radius:99px;padding:0 7px;line-height:17px}
+.bstrip .chev{width:14px;height:14px;flex:none;transition:transform .2s}
+.bstrip>button[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.bstrip .det{background:var(--card);color:var(--ink);margin:0 3px 3px;border-radius:8px;padding:4px 10px 8px}
+.bstrip .base{display:grid;grid-template-columns:10px 1fr auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.bstrip .base:first-child{border-top:0}
+.bstrip .base .pt{width:8px;height:8px;border-radius:50%;background:#99CC33}
+.bstrip .base.atr .pt{background:#FF9901}
+.bstrip .base .n{font-weight:650;min-width:0}
+.bstrip .base .h{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bstrip .base .h small{font-weight:500;font-size:11px;color:var(--ink3);margin-left:5px}
+.bstrip .base.atr .h,.bstrip .base.atr .h small{color:var(--warn)}
+.bstrip .nota{font-size:11px;color:var(--ink3);margin-top:6px;line-height:1.35}
+/* ---- Problemas sistêmicos: CSS igual ao do app (index.html do CO_Painel), sem as regras do modo escuro ---- */
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2);margin-top:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-/* conferência */
-table.conf{width:100%;border-collapse:separate;border-spacing:0 4px;font-variant-numeric:tabular-nums;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;letter-spacing:-.2px}
-table.conf th{font:600 10.5px system-ui;color:var(--ink2);text-align:right;padding:0 4px;letter-spacing:0}
-table.conf th:first-child{text-align:left}
-table.conf td{padding:8px 4px;text-align:right;background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-table.conf td:first-child{padding-left:7px;text-align:left;border-left:1px solid var(--line);border-radius:9px 0 0 9px;font-weight:650}
-table.conf td:last-child{padding-right:7px;border-right:1px solid var(--line);border-radius:0 9px 9px 0}
-table.conf tr{cursor:pointer}
-td.f-ok{box-shadow:inset 0 -3px 0 var(--ok)}
-td.f-derivado{background:var(--calcbg)!important;color:var(--calc)}
-td.f-lido{box-shadow:inset 0 -3px 0 var(--ink3)}
-td.f-conferir{background:var(--warnbg)!important;color:var(--warn);font-weight:700}
-td.f-faltando{background:var(--badbg)!important;color:var(--bad);font-weight:700}
-td.f-user{background:var(--userbg)!important;color:var(--user)}
-.legend2{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink2);margin:6px 0 2px}
-.legend2 span{display:inline-flex;align-items:center;gap:5px}
-.sw{width:14px;height:14px;border-radius:4px;display:inline-block;border:1px solid var(--line)}
 .banner{border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:13.5px}
 .banner.warn{background:var(--warnbg);color:var(--warn)} .banner.bad{background:var(--badbg);color:var(--bad)} .banner.ok{background:var(--okbg);color:var(--ok)} .banner.info{background:var(--calcbg);color:var(--calc)}
-.thumb{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
-.prog{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0 8px}
-.prog>div{height:100%;width:0;background:var(--accent);transition:width .25s}
-/* folha inferior */
 .sheet-bg{position:fixed;inset:0;background:rgba(2,6,23,.5);z-index:20;display:flex;align-items:flex-end;justify-content:center}
 .sheet{background:var(--card);width:100%;max-width:760px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + var(--safe-b));max-height:92vh;overflow:auto}
 .sheet h3{margin:0 0 4px;font-size:17px}
-.field{margin:12px 0}
-.field label{display:flex;justify-content:space-between;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
-.field input{width:100%;font:600 20px ui-monospace,Menlo,Consolas,monospace;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
-.field input.f-conferir{border-color:var(--warn);background:var(--warnbg)} .field input.f-faltando{border-color:var(--bad);background:var(--badbg)}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(90px + var(--safe-b));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;z-index:30;font-weight:600;max-width:90vw;text-align:center}
-.list .it{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
-.list .it:last-child{border-bottom:0}
-.list .it img{width:64px;height:40px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
-.list .it .t{flex:1;min-width:0}
-.badge{font-size:11px;padding:1px 6px;border-radius:6px;background:var(--userbg);color:var(--user);margin-left:6px}
-.empty{text-align:center;padding:26px 8px;color:var(--ink2)}
-.zoom{position:fixed;inset:0;background:#000;z-index:40;overflow:auto}
-.zoom img{width:220%;max-width:none;display:block}
-.zoom button{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:41;width:auto}
-ol.tips{margin:6px 0 0;padding-left:20px;color:var(--ink2);font-size:13.5px}
-ol.tips li{margin:3px 0}
-
-.topbar{display:flex;align-items:center;gap:12px;justify-content:space-between}
-.seg{display:inline-flex;background:var(--p50);border:1px solid var(--p200);border-radius:12px;padding:3px;gap:2px}
-.seg button{border:0;background:none;padding:9px 20px;border-radius:9px;font:700 14px system-ui;color:var(--p700);cursor:pointer;min-width:74px}
-.seg button.on{background:var(--p700);color:#fff;box-shadow:0 2px 6px rgba(100,42,144,.35)}
-.seg button:disabled{opacity:.35}
-@media (prefers-color-scheme: dark){.seg{background:#2a1c3d;border-color:#4a3466}.seg button{color:#d3b5f0}.seg button.on{background:#8549b5}}
-.kpi.wide{grid-column:span 2}
-.kpi .v{color:var(--ink)}
-.aberto,.fechado{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-left:6px;vertical-align:1px}
-.aberto{background:var(--p700);color:#fff} .fechado{background:var(--line);color:var(--ink2)}
-b.dias{color:var(--p700)}
-@media (prefers-color-scheme: dark){b.dias{color:#d3b5f0}}
-td.dias-aberto{color:var(--p700);font-weight:700}
-td.dim{color:var(--ink3)}
-.legend i.ln{width:14px;height:0;border-top:2.5px solid var(--ink2);border-radius:0;vertical-align:3px;background:none}
-.legend i.ln.dash{border-top:2px dashed var(--ink2)}
-.card h2{color:var(--p700)}
-@media (prefers-color-scheme: dark){.card h2{color:#c9a6ec}}
-
-.seg button{padding:9px 14px;min-width:0;flex:1}
-.seg{display:flex;width:100%}
-.topbar{flex-direction:column;align-items:stretch}
-.topbar .meta-line{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink2)}
-.list-msg{margin:6px 0 0;padding-left:0;list-style:none;font-size:13px}
-.list-msg li{padding:6px 8px;border-radius:8px;margin:4px 0}
-.list-msg.err li{background:var(--badbg);color:var(--bad)}
-.list-msg.warn li{background:var(--warnbg);color:var(--warn)}
-.list-msg.info li{background:var(--okbg);color:var(--ok)}
-.list-msg b{font-variant-numeric:tabular-nums}
-textarea{width:100%;min-height:150px;font:12.5px ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);white-space:pre;overflow:auto}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
-.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--p50);color:var(--p700);border:1px solid var(--p200);font-weight:600}
-@media (prefers-color-scheme: dark){.chip{background:#2a1c3d;color:#d3b5f0;border-color:#4a3466}}
-.origem{font-size:11px;padding:1px 7px;border-radius:6px;font-weight:700}
-.origem.publicado{background:var(--calcbg);color:var(--calc)} .origem.importado{background:var(--userbg);color:var(--user)}
-label.chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:10px 0;padding:10px;border-radius:10px;background:var(--warnbg);color:var(--warn)}
-label.chk input{width:20px;height:20px;margin-top:1px;accent-color:var(--p700)}
-h3.sub{font-size:13px;margin:14px 0 4px;color:var(--ink2);text-transform:uppercase;letter-spacing:.4px}
-code{font:12.5px ui-monospace,Menlo,Consolas,monospace;background:var(--p50);padding:1px 5px;border-radius:5px}
-@media (prefers-color-scheme: dark){code{background:#2a1c3d}}
-@media (max-width:375px){table.conf{font-size:12px;letter-spacing:-.3px}table.conf td{padding:8px 3px}table.conf th{padding:0 3px;font-size:10px}table.conf .pill{padding:2px 5px}}
-/* seleção — toque bem clarinho do laranja #FF9901 */
 :root{--selbg:#FFF4E3;--selln:#FFD9A0;--selink:#B86A00}
-@media (prefers-color-scheme: dark){:root{--selbg:rgba(255,153,1,.13);--selln:rgba(255,153,1,.45);--selink:#FFB547}}
-table.tsel tbody tr{cursor:pointer}
-table.tsel tbody tr.sel td{background:var(--selbg);border-top-color:var(--selln);border-bottom-color:var(--selln)}
-table.tsel tbody tr.sel td:first-child{border-left-color:var(--selln);box-shadow:inset 3px 0 0 #FF9901;color:var(--selink)}
-table.tsel tbody tr.sel td:last-child{border-right-color:var(--selln)}
-.kpi.ksel{border-color:var(--selln);background:linear-gradient(0deg,var(--selbg),var(--selbg)),var(--card)}
-.selflag{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;background:var(--selbg);color:var(--selink);border:1px solid var(--selln);margin-left:4px;vertical-align:1px}
-.selchip{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;border:1px solid var(--selln);background:var(--selbg);color:var(--selink);border-radius:10px;padding:8px 12px;font:600 13px system-ui;cursor:pointer}
-.selchip>span:last-child{font-size:15px;line-height:1;font-weight:700}.selchip .t{text-align:left}
 .cap.capsel{color:var(--selink);font-weight:600}
-.chart svg .hit{cursor:pointer}
-/* status com tons mais calmos (cores da empresa clareadas) */
-:root{--verdeS:#BCDD83;--amareloS:#FFC266;--vermelhoS:#F286AF}
-@media (prefers-color-scheme: dark){:root{--verdeS:#8DAE57;--amareloS:#D9A04A;--vermelhoS:#C9668C}}
-/* tons das camadas do gráfico de volume */
-:root{--bar1:var(--p100);--bar2:var(--p300);--bar3:var(--p700)}
-@media (prefers-color-scheme: dark){:root{--bar1:#4a3466;--bar2:#8549b5;--bar3:#d5bfe7}}
-.legend i{border-radius:3px}
-/* variações: verde melhorou, vermelho piorou */
-.dlt{font-variant-numeric:tabular-nums;white-space:nowrap}
-.dlt.up{color:#5F8A12} .dlt.down{color:#D0256A} .dlt.neu{color:var(--ink2)} .dlt.vol{color:var(--ink2);font-weight:600}
-@media (prefers-color-scheme: dark){.dlt.up{color:#B6E05A}.dlt.down{color:#FF6FA5}}
-/* arrastar para trocar Dia/Semana/Mês */
-html,body{overflow-x:hidden}
-/* inclui os contêineres das tabelas (com rolagem horizontal o navegador "roubava" o gesto) */
-#main.modo-painel,#main.modo-painel *{touch-action:pan-y pinch-zoom}
-#pag{will-change:transform}
-/* compartilhar */
-.hbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;border-radius:99px;padding:6px 12px;font:650 13px system-ui;cursor:pointer}
-.hbtn svg{width:16px;height:16px}
-.hbtn[hidden]{display:none}
-.shprev{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--bg);margin-bottom:10px}
-.shprev img{width:100%;display:block}
-.shmsg{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;margin:0 0 12px;color:var(--ink2)}
-header h1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:480px){header .ver{display:none}}
-@media (max-width:340px){header h1{font-size:16px;letter-spacing:0}}
-/* aba Teams */
-.shtabs{margin-bottom:10px}
-.shteams{background:#fff;color:#1F1530;border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin:0 0 12px;max-height:46vh;overflow:auto}
-.shteams p{margin:8px 0}
-.shteams table{font-variant-numeric:tabular-nums}
-/* gráfico do meio: barras de chamadas recebidas + linha de NS */
-:root{--barR:#C9AEE3}
-@media (prefers-color-scheme: dark){:root{--barR:#6b4a8f}}
-.legend i.ln.mk{position:relative;width:18px}
-.legend i.ln.mk::after{content:"";position:absolute;left:5px;top:-5px;width:6px;height:6px;border:2px solid var(--laranjaL);border-radius:50%;background:var(--card)}
-.kdist .v .dlt{font-size:inherit}
-/* segmento (topo) e compartilhar (botão flutuante, só ícone, canto inferior direito, acima do menu) */
-.segbtn{font-size:14px;padding:6px 10px 6px 14px;letter-spacing:.3px}
-.segbtn svg{width:16px;height:16px;transition:transform .15s}
-.segbtn[aria-expanded="true"] svg{transform:rotate(180deg)}
-.segmenu{position:fixed;right:12px;z-index:30;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(31,21,48,.22);padding:6px}
-.segmenu button{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;border:0;background:none;color:var(--ink);font:650 15px system-ui;padding:11px 12px;border-radius:9px;cursor:pointer;text-align:left}
-.segmenu button small{display:block;font-weight:500;font-size:11.5px;color:var(--ink3);margin-top:1px}
-.segmenu button.on{background:rgba(133,73,181,.13);color:var(--p700)}
-.segmenu button .ck{font-size:15px;visibility:hidden}
-.segmenu button.on .ck{visibility:visible}
-@media (prefers-color-scheme: dark){.segmenu button.on{color:#d3b5f0}}
-.fab{position:fixed;right:16px;bottom:calc(76px + var(--safe-b));z-index:7;width:54px;height:54px;border-radius:50%;border:0;background:var(--p700);color:#fff;box-shadow:0 6px 18px rgba(58,22,88,.38);display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.fab svg{width:23px;height:23px}
-.fab[hidden]{display:none}
-.fab:active{transform:scale(.94)}
-@media (prefers-color-scheme: dark){.fab{background:#8549b5;box-shadow:0 6px 18px rgba(0,0,0,.5)}}
-#main.modo-painel{padding-bottom:calc(150px + var(--safe-b))}
-/* cards: nada quebra linha no meio de um selo ou de uma variação */
-.kpi .l,.kpi .s{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kpi .s .dlt{font-weight:700} .pill{white-space:nowrap}
-.kpi.kper .v{font-size:17px;white-space:nowrap;margin-top:5px;margin-bottom:3px}
-.parc{color:var(--p700);font-weight:700}
-/* filtro do modo Dia: cápsulas dos dias da semana (o ✕ só aparece com filtro ligado) */
-.wdf{display:flex;gap:5px;align-items:center;margin:12px 0}
-.wdf button{flex:1 1 0;min-width:0;height:32px;padding:0;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;font-size:11.5px;font-weight:700;letter-spacing:.2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.wdf button.dom{color:var(--vermelho)}
-.wdf button.on{background:var(--p700);border-color:var(--p700);color:#fff}
-.wdf button:disabled{opacity:.4;cursor:default}
-.wdf .wdx{flex:0 0 32px;width:32px;background:var(--selbg);border-color:var(--selln);color:var(--selink);font-size:13px}
-@media (prefers-color-scheme: dark){.wdf button.on{background:#8549b5;border-color:#8549b5}}
-@media (prefers-color-scheme: dark){.parc{color:#d3b5f0}}
-/* linha do NS em laranja (#FF9901) */
-:root{--laranjaL:#FF9901;--nsLab:#7F3C00}
-@media (prefers-color-scheme: dark){:root{--laranjaL:#FFB038;--nsLab:#FFD08A}}
-/* colunas de variação */
-table.conf td.tv{font-size:.92em;white-space:nowrap}
-table.conf td.tv .dlt{font-weight:700}
-table.conf td.nd{color:var(--ink3)}
-/* ---- problemas sistêmicos (matriz sistemas × períodos) ---- */
 :root{--grid:#f6f3f9;--gridOn:#ebe1f4;--fTotal:#EC357D;--fParcial:#FF9901;--fInterm:#0164C9;--fLent:#99CC33;--fOutro:#9a90a8;--tot:#642A90;
   --sdA:#efebf3;--sdB:#e2dbe9}
-@media (prefers-color-scheme: dark){:root{--grid:#251b33;--gridOn:#352650;--fInterm:#3d8fe6;--tot:#a77bd4;--sdA:#1a1226;--sdB:#2b2039}}
 .mxcard .mxhead{display:flex;align-items:center;gap:8px;width:100%;border:0;background:none;padding:0;margin:0 0 4px;cursor:pointer;text-align:left;color:inherit;font:inherit}
 .mxcard .mxhead h2{flex:1;margin:0}
 .mxcard .mxhead .seta{flex:0 0 28px;height:28px;display:flex;align-items:center;justify-content:center;color:var(--p700)}
 .mxcard .mxhead .seta svg{width:22px;height:22px}
-@media (prefers-color-scheme: dark){.mxcard .mxhead .seta{color:#d3b5f0}}
 .mxcard .mxsub{font-size:12px;color:var(--ink3);margin-bottom:10px}
 .mxcard .mxerr{margin:8px 0}.mxcard .mxerr ul{margin:6px 0 0;padding-left:18px}
 .mx{display:grid;grid-template-columns:var(--lab) repeat(var(--n),minmax(0,1fr)) 40px;column-gap:3px;row-gap:4px;align-items:stretch;margin-top:6px}
@@ -261,7 +245,6 @@ table.conf td.nd{color:var(--ink3)}
 .mx .sys{font-size:11px;line-height:1.15;font-weight:600;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;word-break:break-word;align-self:center;padding-right:2px}
 .mx .sys.sel{color:var(--selink)}
 .mx .sys.totl{font-weight:800;color:var(--p700)}
-@media (prefers-color-scheme: dark){.mx .sys.totl,.mx .tot.tt{color:#d3b5f0}.mx .hd.and{color:#d3b5f0}}
 .mx .sep{grid-column:1 / -1;height:1px;background:var(--line);margin:2px 0}
 .mx .cel{position:relative;height:28px;border-radius:6px;background:var(--grid);overflow:hidden;cursor:default;border:0;padding:0;display:block;width:100%;min-width:0}
 .mx .cel.tem{cursor:pointer;background:var(--gridOn)}
@@ -284,7 +267,6 @@ table.conf td.nd{color:var(--ink3)}
 .mxcard .cap{font-size:12.5px;color:var(--ink2);margin-top:8px}
 .mxcard .vazio{font-size:13.5px;color:var(--ink2);padding:14px 4px;text-align:center}
 @media (max-width:380px){.mx{column-gap:2px}.mx .sys{font-size:10.5px}.mx .cel{height:26px}.mx .cel .bar{top:5px}}
-/* folhas dos sistemas: flutuante, com margem, cabeçalho fixo e rolagem só no corpo */
 .sheet-bg.shs{padding:12px 12px calc(12px + var(--safe-b))}
 .sheet.shs{max-width:640px;border-radius:20px;border:1px solid var(--line);padding:14px 8px 8px 16px;max-height:min(80vh,calc(100vh - 80px));display:flex;flex-direction:column;overflow:hidden;box-shadow:0 18px 50px rgba(20,8,40,.35)}
 .shs .sh-cab{flex:0 0 auto;padding:0 8px 8px 0;border-bottom:1px solid var(--line)}
@@ -292,7 +274,6 @@ table.conf td.nd{color:var(--ink3)}
 .shs .sh-corpo::-webkit-scrollbar{width:5px}
 .shs .sh-corpo::-webkit-scrollbar-track{background:transparent;margin:6px 0}
 .shs .sh-corpo::-webkit-scrollbar-thumb{background:rgba(100,42,144,.32);border-radius:99px}
-@media (prefers-color-scheme: dark){.shs .sh-corpo{scrollbar-color:rgba(211,181,240,.35) transparent}.shs .sh-corpo::-webkit-scrollbar-thumb{background:rgba(211,181,240,.35)}}
 .shs .sh-top{display:flex;align-items:flex-start;gap:8px;margin-bottom:3px}
 .shs .sh-acoes{display:flex;gap:6px;flex:0 0 auto}
 .shs .sh-top h3{margin:0;font-size:17px;flex:1;min-width:0;overflow-wrap:anywhere;padding-top:5px}
@@ -317,22 +298,1169 @@ table.conf td.nd{color:var(--ink3)}
 .shs dl.det dt:first-of-type,.shs dl.det dd:first-of-type{border-top:0}
 .shs dl.det dd .pill{white-space:normal}
 .shs dl.det .grp{grid-column:1 / -1;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--p700);padding:12px 0 2px}
-@media (prefers-color-scheme: dark){.shs dl.det .grp{color:#d3b5f0}}
-</style>
-</head>
+
+.mxcard .mxhead h2{font-size:13px;color:var(--p700);letter-spacing:.4px;text-transform:uppercase}
+</style></head>
 <body>
-<header><h1>Painel - Nível de Serviço</h1><span class="ver" id="ver"></span><button id="bSeg" class="hbtn segbtn" hidden aria-haspopup="menu" aria-expanded="false" aria-label="Trocar segmento"><span id="segNome">B2C</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button></header>
-<main id="main"></main>
-<button id="bShare" class="fab" hidden aria-label="Compartilhar (WhatsApp ou Teams)" title="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
-<nav id="nav">
-  <button data-v="painel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
-  <button data-v="dados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Dados</button>
-  <button data-v="historico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="9"/></svg>Histórico</button>
-</nav>
-<input type="file" id="fileTxt" accept=".txt,.tsv,.csv,.json,text/plain,text/tab-separated-values,text/csv,application/json" hidden>
-<input type="file" id="fileImp" accept="application/json,.json" hidden>
-<script src="parser.js"></script>
-<script src="sistemas.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<header><div class="wrap">
+  <div class="hrow"><button class="ib" data-demo="Voltar ao HUB dos apps" aria-label="Voltar ao HUB dos apps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button>
+  <h1>Nível de Serviço <small>DEMO</small></h1>
+  <button class="ib" id="bLimpar" data-act="limpar" aria-label="Limpar filtros: voltar para a data mais recente" title="Limpar filtros: voltar para a data mais recente" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h14l-5.5 6.5V17l-3 2v-8.5z"/><path d="M16 14l5 5M21 14l-5 5"/></svg></button></div>
+  <div class="tabs" role="tablist"><button data-tab="B2C">B2C</button><button data-tab="MAN">Manobra</button><button data-tab="COE">COE</button></div>
+</div></header>
+<div class="sub"><div class="wrap">
+  <div class="seg" id="segPer"><button data-per="DIA">Dia</button><button data-per="SEMANA">Semana</button><button data-per="MES">Mês</button></div>
+</div></div>
+<main class="wrap" id="main"></main>
+<nav class="bnav"><div class="wrap">
+  <button class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
+  <button data-demo="Aba Dados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Dados</button>
+  <button data-demo="Aba Histórico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>Histórico</button>
+</div></nav>
+<button id="bShare" class="fab" data-act="share" aria-label="Compartilhar (WhatsApp ou Teams)" title="Compartilhar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---- sistemas.js do CO_Painel (v3.17.1), copiado sem alteração ---- */
+/* NS Painel — Problemas sistêmicos (matriz sistemas × períodos, lista e detalhe dos chamados) */
+(function () {
+  'use strict';
+  const VERSAO = '3.17.1';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const HORA_INI = 8, HORA_FIM = 20, EXP = (HORA_FIM - HORA_INI) * 3600e3;   // expediente 08:00–20:00
+  const WD = ['DOM', 'SEG', 'TER', 'QUA', 'QUI', 'SEX', 'SÁB'];
+  const MES = ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'];
+  const MES_EXT = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro'];
+
+  // ---------------- leitura do arquivo (sistemas.txt do SQL Developer) ----------------
+  // datas do Oracle: "14/10/26 08:00:00,000000000" (também aceita 14/10/2026 08:00)
+  function data(s) {
+    const m = String(s || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2}|\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?/);
+    if (!m) return null;
+    const y = m[3].length === 2 ? 2000 + +m[3] : +m[3];
+    const d = new Date(y, +m[2] - 1, +m[1], +m[4], +m[5], +(m[6] || 0));
+    return d.getDate() === +m[1] && d.getMonth() === +m[2] - 1 ? d : null;
+  }
+  const limpa = v => { const t = String(v ?? '').trim(); return /^(undefined|null|nan)$/i.test(t) ? '' : t; };
+  function ler(texto) {
+    const res = { itens: [], erros: [], avisos: [] };
+    const linhas = String(texto).replace(/^﻿/, '').split(/\r\n|\n|\r/);
+    const hi = linhas.findIndex(l => l.trim());
+    if (hi < 0) { res.erros.push('Arquivo vazio.'); return res; }
+    const sep = linhas[hi].includes('\t') ? '\t' : ';';
+    const H = linhas[hi].split(sep).map(h => h.trim().toUpperCase());
+    const ix = c => H.indexOf(c);
+    const falta = ['SISTEMA', 'DATA_INICIO', 'DATA_FIM'].filter(c => ix(c) < 0);
+    if (falta.length) { res.erros.push('Faltam colunas: ' + falta.join(', ')); return res; }
+    const ids = new Set();
+    for (let i = hi + 1; i < linhas.length; i++) {
+      if (!linhas[i].trim()) continue;
+      const c = linhas[i].split(sep), g = n => ix(n) < 0 ? '' : limpa(c[ix(n)]);
+      const ini = data(g('DATA_INICIO')), fimTxt = g('DATA_FIM'), fim = fimTxt ? data(fimTxt) : null;
+      let id = g('ID') || '#' + (i + 1);
+      if (!g('SISTEMA')) { res.erros.push(`Linha ${i + 1}: SISTEMA vazio`); continue; }
+      if (!ini) { res.erros.push(`Linha ${i + 1} (ID ${id}): DATA_INICIO inválida "${g('DATA_INICIO')}"`); continue; }
+      if (fimTxt && !fim) { res.erros.push(`Linha ${i + 1} (ID ${id}): DATA_FIM inválida "${fimTxt}"`); continue; }
+      if (fim && fim < ini) { res.erros.push(`Linha ${i + 1} (ID ${id}): DATA_FIM antes da DATA_INICIO`); continue; }
+      if (ids.has(id)) { res.avisos.push(`ID ${id} repetido (linha ${i + 1})`); id = id + ' (linha ' + (i + 1) + ')'; }
+      ids.add(id);
+      const status = g('STATUS').toUpperCase();
+      res.itens.push({
+        id, sistema: g('SISTEMA').replace(/\s+/g, ' '), chamado: g('CHAMADO').replace(/\s+/g, ' '), status,
+        tipo: g('TIPO_FALHA').toUpperCase(), ini, fim, aberto: !fim, indevido: status === 'INDEVIDO',
+        atualizado: [data(g('DATA_ATUALIZACAO')), data(g('DADO_ATUALIZADO'))].filter(Boolean),
+        raw: Object.fromEntries(H.map((h, k) => [h, limpa(c[k])])),   // todas as colunas, para o detalhe
+      });
+    }
+    if (!res.itens.length && !res.erros.length) res.erros.push('Nenhuma linha de dados.');
+    // "agora" = momento mais recente do arquivo (início, fim e atualização dos dados): é até onde vai o
+    // chamado sem DATA_FIM e onde termina a cobertura do arquivo
+    const tudo = res.itens.flatMap(x => [x.ini, x.fim, ...x.atualizado]).filter(Boolean);
+    res.agora = tudo.length ? new Date(Math.max(...tudo)) : null;
+    res.inicio = res.itens.length ? new Date(Math.min(...res.itens.map(x => x.ini))) : null;
+    for (const x of res.itens) x.fimCalc = x.aberto ? res.agora : x.fim;
+    return res;
+  }
+
+  // ---------------- datas / períodos ----------------
+  const dia0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addD = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const pad = n => String(n).padStart(2, '0');
+  const ddmm = d => `${pad(d.getDate())}/${pad(d.getMonth() + 1)}`;
+  const fmtDH = d => d ? `${ddmm(d)}/${String(d.getFullYear()).slice(2)} ${pad(d.getHours())}:${pad(d.getMinutes())}` : '—';
+  const fmtH = ms => { const m = Math.round(ms / 60000); return m < 60 ? `${m} min` : `${Math.floor(m / 60)}h${pad(m % 60)}`; };
+  const fmtHc = ms => { const m = Math.round(ms / 60000); return m === 0 ? '' : m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${m % 60 ? pad(m % 60) : ''}`; };
+
+  // colunas = os mesmos períodos dos gráficos de NS (linhas do data.txt já filtradas pelo painel)
+  // r.inicio "AAAA-MM-DD", r.diasPeriodo (1 / 7 / dias do mês), r.completo
+  function colunas(items, dados) {
+    return items.map(r => {
+      const [y, m, d] = r.inicio.split('-').map(Number);
+      const ini = new Date(y, m - 1, d), dias = r.diasPeriodo || (r.tipo === 'DIA' ? 1 : r.tipo === 'SEMANA' ? 7 : new Date(y, m, 0).getDate());
+      const p = { ordem: r.ordem, tipo: r.tipo, ini, dias, fim: addD(ini, dias), andamento: r.tipo !== 'DIA' && !r.completo };
+      // sem cobertura: período todo antes do 1º chamado do arquivo ou depois da última atualização
+      p.semDados = !dados || !dados.inicio || p.fim <= dia0(dados.inicio) || p.ini > dados.agora;
+      return p;
+    });
+  }
+  // trechos de um chamado dentro do expediente (08–20) de um período: [{x0, x1} em fração da coluna, ms]
+  function trechos(c, p) {
+    const out = [];
+    for (let i = 0; i < p.dias; i++) {
+      const d = addD(p.ini, i);
+      const a = new Date(d.getFullYear(), d.getMonth(), d.getDate(), HORA_INI), b = new Date(d.getFullYear(), d.getMonth(), d.getDate(), HORA_FIM);
+      const s = Math.max(c.ini, a), e = Math.min(c.fimCalc, b);
+      if (e > s) out.push({ x0: (i + (s - a) / EXP) / p.dias, x1: (i + (e - a) / EXP) / p.dias, ms: e - s });
+    }
+    return out;
+  }
+  // chamado que acontece no período (mesmo que inteiramente fora do expediente)
+  const noPeriodo = (c, p) => c.ini < p.fim && c.fimCalc >= p.ini;
+  const COR = t => /TOTAL/.test(t) ? 'var(--fTotal)' : /PARCIAL/.test(t) ? 'var(--fParcial)' : /INTERMIT/.test(t) ? 'var(--fInterm)' : /LENTID/.test(t) ? 'var(--fLent)' : 'var(--fOutro)';
+  const NOME_TIPO = t => /TOTAL/.test(t) ? 'Indisp. total' : /PARCIAL/.test(t) ? 'Indisp. parcial' : /INTERMIT/.test(t) ? 'Intermitência' : /LENTID/.test(t) ? 'Lentidão' : (t || 'Outro');
+  const rot = p => p.tipo === 'DIA' ? ddmm(p.ini) : p.tipo === 'SEMANA' ? `${ddmm(p.ini)} a ${ddmm(addD(p.fim, -1))}` : `${MES_EXT[p.ini.getMonth()]}/${String(p.ini.getFullYear()).slice(2)}`;
+  const rotFolha = p => `${p.tipo === 'DIA' ? WD[p.ini.getDay()].toLowerCase() + ', ' : p.tipo === 'SEMANA' ? 'semana ' : ''}${rot(p)}${p.andamento ? '*' : ''}`;
+  // representatividade: tempo no expediente ÷ expediente do período inteiro (dia = 12h, semana = 7 × 12h,
+  // mês = dias do mês × 12h), mesmo no período em andamento — bate com o preenchimento da célula
+  const baseMs = p => p.dias * EXP;
+  const pctTxt = (ms, p) => { const b = baseMs(p); if (!b) return '—'; const v = ms / b * 100; return v > 0 && v < 0.05 ? '<0,1%' : v.toFixed(1).replace('.', ',') + '%'; };
+  const nomeBase = t => t === 'DIA' ? 'do dia' : t === 'SEMANA' ? 'da semana' : 'do mês';
+  const uniao = tr => { const v = [...tr].sort((a, b) => a.x0 - b.x0), out = []; for (const t of v) { const u = out[out.length - 1]; if (u && t.x0 <= u.x1) u.x1 = Math.max(u.x1, t.x1); else out.push({ x0: t.x0, x1: t.x1 }); } return out; };
+  // tempo afetado no período (sobreposição conta uma vez), sem o indevido
+  const uniaoMs = (itens, p) => uniao(itens.filter(c => !c.indevido).flatMap(c => trechos(c, p))).reduce((a, t) => a + (t.x1 - t.x0), 0) * p.dias * EXP;
+
+  // ---------------- estado (só enquanto o app está aberto) ----------------
+  let aberto = false;      // o card sempre começa fechado (só a linha Total)
+  let celSel = null;       // célula com a lista aberta: {ordem, sis} (sis null = Total)
+  let ctx = null;          // {rerender, toggleSel} do painel
+
+  // ---------------- card ----------------
+  // opts: {modo, sel (ORDEM selecionada no painel), filtro (texto do filtro de dia da semana, ou null), erros}
+  function card(dados, items, opts) {
+    const ps = colunas(items, dados), modo = opts.modo, sel = opts.sel;
+    if (celSel && !ps.some(p => p.ordem === celSel.ordem)) celSel = null;
+    const validos = dados ? dados.itens : [];
+    const mapa = new Map();
+    for (const c of validos) {
+      ps.forEach((p, ci) => {
+        if (p.semDados) return;
+        const tr = trechos(c, p), fora = !tr.length && noPeriodo(c, p);
+        if (!tr.length && !fora) return;
+        if (!mapa.has(c.sistema)) mapa.set(c.sistema, { nome: c.sistema, cols: ps.map(() => []), ms: 0, n: new Set() });
+        const s = mapa.get(c.sistema);
+        s.cols[ci].push({ c, tr, fora });
+        if (!c.indevido) { s.ms += tr.reduce((a, t) => a + t.ms, 0); s.n.add(c.id); }
+      });
+    }
+    const sis = [...mapa.values()].sort((a, b) => b.ms - a.ms || a.nome.localeCompare(b.nome, 'pt-BR'));
+    const titulo = !aberto ? 'Problemas sistêmicos' : modo === 'DIA' ? (opts.filtro ? `Problemas sistêmicos · ${opts.filtro}` : 'Problemas sistêmicos por dia') : modo === 'SEMANA' ? 'Problemas sistêmicos por semana' : 'Problemas sistêmicos por mês';
+    // linha Total: todos os sistemas juntos, só o preenchimento (sobreposição conta uma vez), sem o indevido
+    const totCols = ps.map(p => p.semDados ? [] : uniao(validos.filter(c => !c.indevido).flatMap(c => trechos(c, p))));
+    const totMs = totCols.reduce((a, u, ci) => a + u.reduce((x, t) => x + (t.x1 - t.x0) * ps[ci].dias * EXP, 0), 0);
+    const temNaCol = ci => !ps[ci].semDados && validos.some(c => noPeriodo(c, ps[ci]));
+    const cab = ps.map((p, ci) => {
+      const d = p.ini, dom = modo === 'DIA' && d.getDay() === 0, mesMin = MES[d.getMonth()].toLowerCase();
+      const t = modo === 'MES' ? MES[d.getMonth()] : pad(d.getDate());
+      const s = modo === 'DIA' ? (opts.filtro ? mesMin : WD[d.getDay()]) : modo === 'SEMANA' ? mesMin : String(d.getFullYear());
+      return `<button class="hd${dom ? ' dom' : ''}${sel === p.ordem ? ' sel' : ''}${p.andamento ? ' and' : ''}${p.semDados ? ' sd' : ''}" data-ordem="${p.ordem}" aria-label="Selecionar ${esc(rot(p))}" aria-pressed="${sel === p.ordem}">${t}${p.andamento ? '*' : ''}<small>${s}</small></button>`;
+    }).join('');
+    const divisoes = () => modo === 'DIA' ? `<span class="dv" style="left:50%"></span>` : modo === 'SEMANA' ? [1, 2, 3, 4, 5, 6].map(i => `<span class="dv" style="left:${(i / 7 * 100).toFixed(2)}%"></span>`).join('') : '';
+    const clsCel = (p, tem, marcada) => `cel${p.semDados ? ' sd' : tem ? ' tem' : ''}${marcada ? ' sel' : sel === p.ordem ? ' colsel' : ''}`;
+    const linhas = sis.map(s => `<div class="sys${celSel && celSel.sis === s.nome ? ' sel' : ''}" title="${esc(s.nome)}">${esc(s.nome)}</div>` + s.cols.map((cs, ci) => {
+      const p = ps[ci], marcada = celSel && celSel.ordem === p.ordem && celSel.sis === s.nome;
+      const bars = cs.flatMap(({ c, tr, fora }) => fora
+        ? [`<span class="fora" style="left:${c.ini.getHours() < HORA_INI ? 0 : 'calc(100% - 6px)'}"></span>`]
+        : tr.map(t => `<span class="bar${c.indevido ? ' indev' : ''}" style="left:${(t.x0 * 100).toFixed(2)}%;width:${((t.x1 - t.x0) * 100).toFixed(2)}%;background:${COR(c.tipo)}"></span>`)).join('');
+      return `<button class="${clsCel(p, cs.length, marcada)}" data-ordem="${p.ordem}" data-sis="${esc(s.nome)}" aria-label="${esc(s.nome)} · ${esc(rot(p))}${p.semDados ? ' · sem dados' : ''}">${p.semDados ? '' : divisoes()}${bars}</button>`;
+    }).join('') + `<div class="tot">${fmtHc(s.ms) || (s.n.size ? '0' : '')}</div>`).join('');
+    const linhaTot = `<div class="sys totl">Total</div>` + totCols.map((u, ci) => {
+      const p = ps[ci], marcada = celSel && celSel.ordem === p.ordem && celSel.sis == null;
+      return `<button class="${clsCel(p, temNaCol(ci), marcada)} tcel" data-ordem="${p.ordem}" data-tot="1" aria-label="Todos os sistemas · ${esc(rot(p))}${p.semDados ? ' · sem dados' : ''}">${p.semDados ? '' : divisoes()}${u.map(t => `<span class="bar tot" style="left:${(t.x0 * 100).toFixed(2)}%;width:${((t.x1 - t.x0) * 100).toFixed(2)}%"></span>`).join('')}</button>`;
+    }).join('') + `<div class="tot tt">${fmtHc(totMs) || ''}</div>`;
+    const temSd = ps.some(p => p.semDados);
+    const pSel = sel ? ps.find(p => p.ordem === sel) : null;
+    let capSel = '';
+    if (pSel) {
+      const its = validos.filter(c => noPeriodo(c, pSel)), n = its.filter(c => !c.indevido).length, ms = uniaoMs(its, pSel);
+      capSel = pSel.semDados ? `${esc(rotFolha(pSel))} · sem dados de sistemas` : !n ? `${esc(rotFolha(pSel))} · nenhum chamado` : `${esc(rotFolha(pSel))} · ${n} chamado${n > 1 ? 's' : ''} · ${fmtH(ms)} (${pctTxt(ms, pSel)}) no expediente`;
+    }
+    const sub = modo === 'DIA' ? 'Cada coluna = expediente das 08h às 20h (linha no meio = 14h).' : modo === 'SEMANA' ? 'Cada coluna = 7 dias (seg a dom), cada dia das 08h às 20h.' : 'Cada coluna = os dias do mês, cada dia das 08h às 20h.';
+    const lab = aberto ? (window.innerWidth < 380 ? 92 : 112) + 'px' : 'max-content';
+    return `<div class="card mxcard ${aberto ? 'mx-on' : 'mx-off'}" id="cardSis">
+      <button class="mxhead" id="bMx" aria-expanded="${aberto}" aria-label="${aberto ? 'Fechar' : 'Abrir'} o gráfico de problemas sistêmicos"><h2>${titulo}</h2><span class="seta" data-dir="${aberto ? 'cima' : 'baixo'}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${aberto ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6'}"/></svg></span></button>
+      ${aberto ? `<div class="mxsub">${sub} Horas = no expediente; no Total, tempo com algum sistema com problema.</div>` : ''}
+      ${opts.erros && opts.erros.length ? `<div class="banner bad small mxerr"><b>sistemas: ${opts.erros.length} linha(s) ignorada(s)</b><ul>${opts.erros.slice(0, 8).map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>` : ''}
+      ${opts.aviso ? `<div class="banner bad small mxerr">${esc(opts.aviso)}</div>` : ''}
+      ${opts.avisos && opts.avisos.length ? `<div class="banner warn small mxerr">${opts.avisos.slice(0, 5).map(esc).join('<br>')}</div>` : ''}
+      <div class="mx" style="--n:${ps.length};--lab:${lab}"><div class="corner">${aberto ? 'Sistema' : ''}</div>${cab}<div class="tot hd2">Horas</div>${aberto ? linhas + (sis.length ? '<div class="sep"></div>' : '') : ''}${linhaTot}</div>
+      ${aberto && !sis.length ? `<div class="vazio">Nenhum sistema com chamado ${modo === 'DIA' && opts.filtro ? 'nas ' + esc(opts.filtro) + ' da tela' : 'nesse período'}.</div>` : ''}
+      <div class="legend">
+        ${aberto ? `<span><i style="background:var(--fTotal)"></i>Indisp. total</span><span><i style="background:var(--fParcial)"></i>Indisp. parcial</span>
+        <span><i style="background:var(--fInterm)"></i>Intermitência</span><span><i style="background:var(--fLent)"></i>Lentidão</span>
+        <span><i class="fora"></i>fora do expediente</span><span><i class="indev"></i>indevido</span>` : ''}
+        <span><i style="background:var(--tot)"></i>Total: todos os sistemas juntos</span>
+        ${temSd ? '<span><i class="sd"></i>sem dados de sistemas</span>' : ''}
+      </div>
+      ${pSel ? `<div class="cap capsel" id="capSis">${capSel}</div>` : aberto ? `<div class="cap" id="capSis">Toque numa célula com chamado para ver a lista · toque no cabeçalho da coluna para selecionar o período.</div>` : ''}
+    </div>`;
+  }
+
+  // liga os toques do card; c = {dados, items, rerender, toggleSel}
+  function ligar(root, c) {
+    ctx = c;
+    const el = root.querySelector('#cardSis'); if (!el) return;
+    const ps = colunas(c.items, c.dados);
+    el.querySelector('#bMx').onclick = () => { aberto = !aberto; if (!aberto && celSel && celSel.sis) celSel = null; c.rerender(); };
+    el.querySelectorAll('.mx .hd').forEach(b => b.onclick = () => c.toggleSel(b.dataset.ordem));
+    // célula com chamado: destaca e abre a lista do container (sistema + período)
+    el.querySelectorAll('.mx .cel').forEach(b => b.onclick = () => {
+      const p = ps.find(q => q.ordem === b.dataset.ordem); if (!p || p.semDados || !c.dados) return;
+      const tot = !!b.dataset.tot, s = tot ? null : b.dataset.sis;
+      const itens = c.dados.itens.filter(x => (tot || x.sistema === s) && noPeriodo(x, p)).sort((a, b2) => a.ini - b2.ini);
+      if (!itens.length) return;
+      celSel = { ordem: p.ordem, sis: s }; c.rerender();
+      abrirLista(tot ? 'Todos os sistemas' : s, rotFolha(p), itens, p);
+    });
+  }
+
+  // ---------------- folhas: lista do container → detalhe do chamado ----------------
+  const fmtDHc = d => d ? fmtDH(d) : '—';
+  const msExpTotal = c => { let ms = 0; for (let d = dia0(c.ini); d <= c.fimCalc; d = addD(d, 1)) ms += trechos(c, { ini: d, dias: 1 }).reduce((a, t) => a + t.ms, 0); return ms; };
+  // cápsula do tipo de falha, na cor do gráfico (texto escuro onde a cor é clara)
+  const pillTipo = c => `<span class="pill ptipo" style="background:${c.indevido ? 'var(--ink3)' : COR(c.tipo)};color:${!c.indevido && /PARCIAL|LENTID/.test(c.tipo) ? '#2b1a00' : '#fff'}">${esc(c.tipo || '—')}</span>`;
+  const extrasPill = c => `${c.indevido ? '<span class="pill lt">INDEVIDO</span>' : ''}${c.aberto ? '<span class="pill lt">EM ABERTO</span>' : ''}`;
+  const cabFolha = (titulo, sub, comVoltar) => `<div class="sh-cab"><div class="sh-top"><h3>${esc(titulo)}</h3><div class="sh-acoes">${comVoltar ? '<button class="sh-volta" aria-label="Voltar à lista">‹ Voltar</button>' : ''}<button class="sh-x" aria-label="Fechar">✕ Fechar</button></div></div><div class="sh-sub">${sub}</div></div>`;
+  let folha = null;   // { el, lista: {sistema, periodoTxt, itens, p} | null, detalhe }
+  function fecharFolha() {
+    if (!folha) return;
+    folha.el.remove(); folha = null;
+    document.removeEventListener('keydown', escFolha);
+    if (celSel) { celSel = null; if (ctx) ctx.rerender(); }   // fechou a lista: tira o destaque da célula
+  }
+  function escFolha(e) { if (e.key === 'Escape') { if (folha && folha.lista && folha.detalhe) mostrarLista(); else fecharFolha(); } }
+  function montarFolha() {
+    if (folha) return folha;
+    const bg = document.createElement('div'); bg.className = 'sheet-bg shs';
+    bg.innerHTML = '<div class="sheet shs" role="dialog" aria-modal="true"></div>';
+    bg.addEventListener('click', e => { if (e.target === bg) fecharFolha(); });
+    document.body.appendChild(bg);
+    document.addEventListener('keydown', escFolha);
+    folha = { el: bg, lista: null, detalhe: null };
+    return folha;
+  }
+  function abrirLista(sistema, periodoTxt, itens, p) {
+    const f = montarFolha();
+    f.lista = { sistema, periodoTxt, itens, p }; f.detalhe = null;
+    mostrarLista();
+  }
+  function mostrarLista() {
+    const f = folha, { sistema, periodoTxt, itens, p } = f.lista; f.detalhe = null;
+    const sh = f.el.querySelector('.sheet');
+    const tot = uniaoMs(itens, p);
+    sh.innerHTML = cabFolha(sistema, `<span class="sh-per">${esc(periodoTxt)}</span> · ${itens.length} chamado${itens.length > 1 ? 's' : ''} · ${fmtH(tot)} (${pctTxt(tot, p)}) no expediente`, false) + `<div class="sh-corpo">
+      ${itens.map(c => {
+        const dur = c.fimCalc - c.ini, noP = trechos(c, p).reduce((a, t) => a + t.ms, 0);
+        return `<button class="li" data-id="${esc(c.id)}"><span class="bx">
+          <span class="l1"><span>${esc(c.sistema)}</span><span class="id">ID ${esc(c.id)}</span></span>
+          <span class="l2">${pillTipo(c)}${extrasPill(c)}</span>
+          <span class="l3"><b>Início</b><span>${fmtDHc(c.ini)}</span><b>Fim</b><span>${c.aberto ? 'em aberto' : fmtDHc(c.fim)}</span><b>No Expediente:</b><span>${fmtH(noP)} (${pctTxt(noP, p)})${noP !== dur ? ` - Duração Total: ${fmtH(dur)}` : ''}</span></span>
+        </span><span class="seta" aria-hidden="true">›</span></button>`;
+      }).join('')}</div>`;
+    sh.querySelector('.sh-x').onclick = fecharFolha;
+    sh.querySelectorAll('.li').forEach(b => b.onclick = () => abrirDetalhe(itens.find(c => c.id === b.dataset.id), f.lista));
+  }
+  // detalhe completo de um chamado (todas as colunas do arquivo)
+  const ROT = { ID: 'ID', SISTEMA: 'Sistema', CHAMADO: 'Chamado', STATUS: 'Status', CRITICIDADE: 'Criticidade', EVOLUCAO: 'Evolução', SEGMENTO: 'Segmento',
+    IMPACTO_OPERACIONAL: 'Impacto operacional', DATA_INICIO: 'Início', DATA_FIM: 'Fim', TIPO_FALHA: 'Tipo de falha', GRUPOS_RESPONSAVEIS: 'Grupos responsáveis',
+    GRUPOS_IMPACTADOS: 'Grupos impactados', AREA_ACIONADA: 'Área acionada', ALERTA_ENVIADO: 'Alerta enviado', DATA_ATUALIZACAO: 'Data de atualização',
+    DADO_ATUALIZADO: 'Dado atualizado em', TEMPO_DECORRIDO: 'Tempo decorrido (arquivo)', FLAG: 'Flag' };
+  const GRUPOS = [['Chamado', ['ID', 'SISTEMA', 'CHAMADO', 'STATUS', 'EVOLUCAO', 'CRITICIDADE']], ['Falha', ['TIPO_FALHA', 'SEGMENTO', 'IMPACTO_OPERACIONAL']],
+    ['Tempo', ['DATA_INICIO', 'DATA_FIM', '__DUR', '__EXP', 'TEMPO_DECORRIDO']], ['Equipes', ['GRUPOS_RESPONSAVEIS', 'GRUPOS_IMPACTADOS', 'AREA_ACIONADA', 'ALERTA_ENVIADO']],
+    ['Registro', ['DATA_ATUALIZACAO', 'DADO_ATUALIZADO', 'FLAG']]];
+  function abrirDetalhe(c, lista) {
+    if (!c) return;
+    const f = montarFolha(); f.lista = lista; f.detalhe = c;
+    const cx = lista ? { p: lista.p, periodoTxt: lista.periodoTxt } : null;
+    const noP = cx ? trechos(c, cx.p).reduce((a, t) => a + t.ms, 0) : 0, base = cx ? ` ${nomeBase(cx.p.tipo)}` : '';
+    const sh = f.el.querySelector('.sheet'), raw = c.raw || {};
+    const val = k => {
+      if (k === '__DUR') { const d = c.fimCalc - c.ini; return fmtH(d) + (cx && noP === d && d ? ` (${pctTxt(d, cx.p)}${base})` : '') + (c.aberto ? ' · até a última atualização' : ''); }
+      if (k === '__EXP') {
+        const ms = msExpTotal(c);
+        if (!ms) return 'fora do expediente';
+        if (!cx) return fmtH(ms);
+        return noP === ms ? `${fmtH(ms)} (${pctTxt(ms, cx.p)}${base})` : `${fmtH(ms)} · ${noP ? `${fmtH(noP)} neste período (${pctTxt(noP, cx.p)}${base})` : 'nada neste período'}`;
+      }
+      if (k === 'DATA_INICIO') return fmtDHc(c.ini);
+      if (k === 'DATA_FIM') return c.aberto ? 'em aberto' : fmtDHc(c.fim);
+      if (k === 'DATA_ATUALIZACAO' || k === 'DADO_ATUALIZADO') { const d = data(raw[k]); return d ? fmtDH(d) : esc(raw[k] || '—'); }
+      if (k === 'TIPO_FALHA') return raw[k] ? pillTipo(c) + extrasPill(c) : '—';
+      if (k === 'ALERTA_ENVIADO') return raw[k] === '1' ? 'Sim' : raw[k] === '0' ? 'Não' : esc(raw[k] || '—');
+      if (k === 'TEMPO_DECORRIDO') { const m = String(raw[k] || '').match(/^\+?(\d+) (\d\d):(\d\d):(\d\d)/); return m ? `${+m[1] ? m[1] + 'd ' : ''}${+m[2]}h${m[3]}` : esc(raw[k] || '—'); }
+      return esc(raw[k] || '—');
+    };
+    const rotulo = k => k === '__DUR' ? 'Duração' : k === '__EXP' ? 'No expediente (08h–20h)' : ROT[k] || k;
+    const usadas = new Set(GRUPOS.flatMap(g => g[1]));
+    const extras = Object.keys(raw).filter(k => !usadas.has(k));
+    const linhas = GRUPOS.map(([g, ks]) => `<div class="grp">${g}</div>` + ks.filter(k => k.startsWith('__') || k in raw).map(k => `<dt>${esc(rotulo(k))}</dt><dd>${val(k)}</dd>`).join('')).join('')
+      + (extras.length ? `<div class="grp">Outras colunas</div>` + extras.map(k => `<dt>${esc(k)}</dt><dd>${esc(raw[k] || '—')}</dd>`).join('') : '');
+    // abaixo do sistema: o período e o tempo do chamado no expediente desse período (% do dia/semana/mês)
+    const sub = cx ? `<span class="sh-per">${esc(cx.periodoTxt)}</span> · <span class="sh-exp">${noP ? `${fmtH(noP)} (${pctTxt(noP, cx.p)}${base}) no expediente` : 'fora do expediente'}</span>`
+      : (() => { const ms = msExpTotal(c); return ms ? `${fmtH(ms)} no expediente` : 'fora do expediente'; })();
+    sh.innerHTML = cabFolha(c.sistema, sub, !!lista) + `<div class="sh-corpo"><dl class="det">${linhas}</dl></div>`;
+    sh.querySelector('.sh-x').onclick = fecharFolha;
+    if (lista) sh.querySelector('.sh-volta').onclick = mostrarLista;
+  }
+
+  window.NSSistemas = {
+    versao: VERSAO, ler, card, ligar, fecharFolha, colunas, trechos,
+    estado: () => ({ aberto, celSel, folha: folha ? (folha.detalhe ? 'detalhe' : 'lista') : null }),
+  };
+})();
+</script>
+<script>
+'use strict';
+/* Proposta de layout do Nível de Serviço — DEMONSTRAÇÃO.
+ * Todos os números são fictícios, gerados aqui mesmo (semente fixa: sempre os mesmos). Nada é lido de fora.
+ * Regras usadas, iguais às do app: NS = atendidas no corte ÷ atendidas (COE: ÷ recebidas); meta e corte de cada visão vêm dos dados (CFG); amarelo ≥ 70%.
+ * B2C Todos = CO + TEL somados; antes da TEL (16/11) o Todos vale só o CO (v3.17.1).
+ * NS com manobra (v3.17.0): no CO e no Todos, NS geral = (voz/chat no corte + manobras até 5 min) ÷ (atendidas + manobras); o volume não muda.
+ * Manobra pela regra 2 do BI (v3.17.x): manobras finalizadas (humano + robô) pelo dia da finalização; o NS da aba é o do total. */
+
+// ---------------- dados fictícios ----------------
+function rng(s) { return () => { s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(2026), U = (a, b) => a + R() * (b - a), UI = (a, b) => Math.floor(U(a, b + 1));
+const INI = '2026-06-01', FIM = '2026-11-30', DIA_MS = 864e5, PUBLICADO = '01/12/26 08:00';
+const isoDe = t => new Date(t).toISOString().slice(0, 10);
+const DIAS = [];
+for (let t = Date.parse(INI + 'T00:00:00Z'); t <= Date.parse(FIM + 'T00:00:00Z'); t += DIA_MS) {
+  const wd = new Date(t).getUTCDay(), fds = wd === 0 || wd === 6;
+  const f = (vmin, vmax, fw, nlo, nhi, tl = .8, th = .93) => {
+    const v = Math.round(UI(vmin, vmax) * (fds ? fw : 1)), at = Math.round(v * U(tl, th));
+    return { v, t: at, a: Math.round(at * U(nlo, nhi)) };
+  };
+  const co = f(4200, 6200, .2, .70, .95), tel = f(2600, 3800, .2, .74, .96);
+  const man = f(380, 620, .3, .68, .93), coe = f(900, 1500, .25, .72, .92, .86, .94);
+  const rv = Math.round(UI(150, 400) * (fds ? .5 : 1)), rt = Math.round(rv * .97);
+  const rob = { v: rv, t: rt, a: Math.round(rt * U(.96, .995)) };
+  const vivo = Math.round(co.v * U(.16, .2)), chat = Math.round(co.v * U(.1, .14));
+  DIAS.push({ d: isoDe(t), wd, co, tel, man, rob, coe, can: { voz: co.v - vivo - chat, vivo, chat } });
+}
+// TEL: até 15/11 só havia o volume oferecido na URA (o atendimento era no sistema próprio da TEL); os indicadores dela começam em 16/11
+const TEL_INI = '2026-11-16';
+// manobra_ns (campo do dados.json): janela coberta pela manobra no NS. Demonstração da manobra do último dia ainda não chegou: ?manobra=atraso
+const MNS_INI = INI, MNS_ATE = /[?&]manobra=atraso/.test(location.search) ? '2026-11-29' : FIM;
+// o que existe no arquivo (no app real: segmentos do TXT e o campo "manobra"). Demonstração de arquivo incompleto: ?sem=TEL,MAN,COE,FRENTES
+const SEM = new Set(((location.search.match(/[?&]sem=([^&]*)/) || [])[1] || '').toUpperCase().split(',').filter(Boolean));
+const DISP = { TEL: !SEM.has('TEL'), MAN: !SEM.has('MAN'), COE: !SEM.has('COE'), FRT: !SEM.has('MAN') && !SEM.has('FRENTES') };
+for (const x of DIAS) {
+  x.man = { v: x.man.t, t: x.man.t, a: x.man.a };      // regra 2: manobras finalizadas = atendidas; no corte = espera até 5 min
+  x.rob = { v: x.rob.t, t: x.rob.t, a: x.rob.a };
+  x.temTel = DISP.TEL && x.d >= TEL_INI;
+  const queda = { '2026-11-25': .18, '2026-11-26': .12, '2026-11-27': .27 }[x.d];
+  if (queda) x.man.a = Math.round(x.man.t * queda);
+  if (!x.temTel) x.tel = { v: 0, t: 0, a: 0 };
+}
+
+// chamados de sistemas fictícios, no mesmo formato do sistemas.txt (tabulação, datas do Oracle)
+const SIS_TXT = (() => {
+  const SISTEMAS = ['URA Cognitiva', 'CRM Atendimento', 'Portal do Técnico', 'Provisionamento', 'Agendamento de Visitas', 'Diagnóstico de Rede', 'App do Cliente', 'Faturamento'];
+  const PESO = [5, 4, 3, 3, 2, 2, 2, 1];
+  const TIPOS = ['INDISPONIBILIDADE TOTAL', 'INDISPONIBILIDADE PARCIAL', 'INTERMITÊNCIA', 'LENTIDÃO'];
+  const p2 = n => String(n).padStart(2, '0');
+  const ora = t => { const d = new Date(t); return `${p2(d.getUTCDate())}/${p2(d.getUTCMonth() + 1)}/${String(d.getUTCFullYear()).slice(2)} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())}:00,000000000`; };
+  const escolhe = () => { let r = R() * PESO.reduce((a, b) => a + b, 0); for (let i = 0; i < PESO.length; i++) { r -= PESO[i]; if (r < 0) return i; } return 0; };
+  const cab = ['ID', 'SISTEMA', 'CHAMADO', 'STATUS', 'CRITICIDADE', 'TIPO_FALHA', 'IMPACTO_OPERACIONAL', 'DATA_INICIO', 'DATA_FIM', 'GRUPOS_RESPONSAVEIS', 'DATA_ATUALIZACAO'];
+  const L = [cab.join('\t')]; let id = 41000;
+  const t0 = Date.parse(INI + 'T00:00:00Z'), t1 = Date.parse(FIM + 'T00:00:00Z'), ATUAL = t1 + 19 * 3600e3;
+  for (let t = t0; t <= t1; t += DIA_MS) {
+    const q = R() < .12 ? 0 : R() < .45 ? 1 : R() < .75 ? 2 : 3;
+    for (let k = 0; k < q; k++) {
+      const ini = t + Math.round((t === t1 ? U(9, 16) : U(6.5, 21.5)) * 4) * 900e3, dur = Math.round(U(.25, R() < .85 ? 3.5 : 9) * 4) * 900e3;
+      const tipo = TIPOS[R() < .12 ? 0 : R() < .45 ? 1 : R() < .7 ? 2 : 3], indev = R() < .05;
+      const aberto = t === t1 && k === 0, fim = Math.min(ini + dur, ATUAL);
+      L.push([++id, SISTEMAS[escolhe()], 'INC' + (1200000 + id), indev ? 'INDEVIDO' : aberto ? 'EM ANDAMENTO' : 'RESOLVIDO', tipo.includes('TOTAL') ? 'ALTA' : 'MÉDIA', tipo,
+        tipo.includes('TOTAL') ? 'Atendimento parado para o sistema' : 'Atendimento com demora', ora(ini), aberto ? '' : ora(fim), 'Sustentação TI', ora(ATUAL)].join('\t'));
+    }
+  }
+  return L.join('\n');
+})();
+
+// atualização das bases (fictícia), no formato do campo "bases" do dados.json: {v, coletado_em, segmentos:{B2C|COE:{estado, bases:[...]}}}
+// Demonstração do estado "desatualizada": abrir o arquivo com ?bases=atraso no fim do endereço.
+const BASES = (() => {
+  const atraso = /[?&]bases=atraso/.test(location.search);
+  const b = (id, nome, ultimo, precisao = 'hora', atrasada = false) => ({ id, nome, ultimo, precisao, atrasada });
+  const b2c = [b('ura', 'URA · chamadas recebidas', '2026-11-30T23:58:00'), b('voz', 'Plataforma de voz · atendimentos', '2026-11-30T23:41:00'),
+    atraso ? b('chat', 'Vivo + e chat', '2026-11-29T22:10:00', 'hora', true) : b('chat', 'Vivo + e chat', '2026-11-30T23:12:00'), b('man', 'Manobra · humano e robô', '2026-11-30', 'dia')];
+  const coe = [b('ura', 'URA · chamadas recebidas', '2026-11-30T23:58:00'), b('coe', 'COE · atendimentos', '2026-11-30T22:47:00'), b('esc', 'COE · escala', '2026-11-30', 'dia')];
+  const seg = bs => ({ estado: bs.some(x => x.atrasada) ? 'atencao' : 'ok', bases: bs });
+  return { v: 1, coletado_em: '2026-12-01T07:40:00', segmentos: { B2C: seg(b2c), COE: seg(coe) } };
+})();
+
+// ---------------- utilidades ----------------
+const $ = s => document.querySelector(s);
+const WD = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+const WDL = ['domingo', 'segunda-feira', 'terça-feira', 'quarta-feira', 'quinta-feira', 'sexta-feira', 'sábado'];
+const WDP = ['domingos', 'segundas', 'terças', 'quartas', 'quintas', 'sextas', 'sábados'];
+const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const MESL = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const dd = s => +s.slice(8, 10), mm = s => +s.slice(5, 7) - 1, aa = s => +s.slice(0, 4);
+const fmt = n => n.toLocaleString('pt-BR');
+const pct = (x, c = 1) => (x * 100).toLocaleString('pt-BR', { minimumFractionDigits: c, maximumFractionDigits: c }) + '%';
+const pp = x => Math.abs(x * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' p.p.';
+const n1 = x => (x * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const kfmt = t => t >= 1000 ? (t / 1000).toLocaleString('pt-BR', { maximumFractionDigits: t >= 100000 ? 0 : 1 }) + 'k' : String(t);
+const sta = (ns, m = metaDe()) => ns >= m ? 'ok' : ns >= .7 ? 'warn' : 'bad';
+const staTxt = (ns, m = metaDe()) => ns >= m ? 'Meta atingida' : ns >= .7 ? 'Em atenção' : 'Crítico';
+const COR = { ok: '#99CC33', warn: '#FF9901', bad: '#EC357D' };
+const COR_FORTE = { ok: '#3f6b00', warn: '#a34a00', bad: '#a3003f' };
+const COR_FUNDO = { ok: '#eef7dc', warn: '#fff1dc', bad: '#fde6ef' };   // etiqueta do número da linha (mesmos tons das pílulas de NS)   // verde, laranja e pink bem escuros: números da linha do NS
+const soma = (a, b) => ({ v: a.v + b.v, t: a.t + b.t, a: a.a + b.a });
+const zero = () => ({ v: 0, t: 0, a: 0 });
+const diaCurto = s => `${WD[new Date(s + 'T00:00:00Z').getUTCDay()]}, ${dd(s)}/${MES[mm(s)]}`;
+const ddmm = s => `${String(dd(s)).padStart(2, '0')}/${String(mm(s) + 1).padStart(2, '0')}`;
+const IC = {
+  l: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>',
+  r: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>',
+  dd: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
+  ck: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+};
+
+// ---------------- estado ----------------
+const S = { tab: 'B2C', fr: 'TOTAL', per: 'DIA', wd: -1, sel: null, fim: null, todos: false, menu: false, basesAberto: false, shModo: 'tela' };
+// lembra a última aba e frente abertas (no app real: a chave "ns-segmento")
+try { const g = JSON.parse(localStorage.getItem('nsr-aba') || 'null'); if (g && ['B2C', 'MAN', 'COE'].includes(g.tab)) S.tab = g.tab; if (g && ['TOTAL', 'CO', 'TEL'].includes(g.fr)) S.fr = g.fr; } catch (e) {}
+const lembraAba = () => { try { localStorage.setItem('nsr-aba', JSON.stringify({ tab: S.tab, fr: S.fr })); } catch (e) {} };
+function normalizaAba() {   // aba ou frente que não existe no arquivo: volta para o B2C / Todos
+  if ((S.tab === 'MAN' && !DISP.MAN) || (S.tab === 'COE' && !DISP.COE)) S.tab = 'B2C';
+  if (S.fr === 'TEL' && !DISP.TEL) S.fr = 'TOTAL';
+}
+const pagina = () => S.tab === 'B2C' ? S.fr : S.tab;           // TOTAL | CO | TEL | MAN | COE
+const manDia = x => soma(x.man, x.rob);                                              // manobras do dia (humano + robô)
+const coCom = x => ({ v: x.co.v, t: x.co.t + x.man.t + x.rob.t, a: x.co.a + x.man.a + x.rob.a });   // CO com a manobra no NS (volume igual)
+const VAL = { TOTAL: x => soma(coCom(x), x.tel), CO: coCom, TEL: x => x.tel, MAN: manDia, COE: x => x.coe };
+const VAL_SEM = { TOTAL: x => soma(x.co, x.tel), CO: x => x.co };                     // o NS de antes (sem manobra), só onde a manobra entra
+// meta e corte vêm dos dados (no app: colunas META_NS e TEMPO_CORTE_MINUTOS de cada visão); aqui, a configuração fictícia
+const CFG = { TOTAL: { meta: .8, corte: 5 }, CO: { meta: .8, corte: 5 }, TEL: { meta: .8, corte: 5 }, MAN: { meta: .8, corte: 5 }, COE: { meta: .8, corte: 1 } };   // no arquivo real o COE tem corte de 1 min
+const APP_VERSION = '3.18.0';
+const metaDe = pg => CFG[pg || pagina()].meta, corteDe = pg => CFG[pg || pagina()].corte;
+const pct0 = x => (Math.round(x * 1000) / 10).toLocaleString('pt-BR') + '%';
+const NOME_PG = { TOTAL: 'B2C (CO + TEL)', CO: 'CO', TEL: 'TEL', MAN: 'Manobra', COE: 'COE' };
+const nsDe = (o, pg) => { const b = pg === 'COE' ? o.v : o.t; return b ? o.a / b : null; };
+
+// ---------------- períodos (dia, semana, mês) ----------------
+function periodos(per = S.per, wd = S.wd, pg = pagina()) {
+  const P = [], fonte = pg === 'TEL' ? DIAS.filter(x => x.temTel) : DIAS;
+  if (per === 'DIA') {
+    for (const x of fonte) if (wd < 0 || x.wd === wd) P.push({ ini: x.d, fim: x.d, dias: [x], esperado: 1 });
+  } else if (per === 'SEMANA') {
+    let cur = null;
+    for (const x of fonte) {
+      if (!cur || x.wd === 1) { cur = { ini: x.d, fim: isoDe(Date.parse(x.d + 'T00:00:00Z') + 6 * DIA_MS), dias: [], esperado: 7 }; P.push(cur); }
+      cur.dias.push(x);
+    }
+  } else {
+    let cur = null;
+    for (const x of fonte) {
+      if (!cur || mm(x.d) !== mm(cur.ini)) { cur = { ini: x.d, fim: null, dias: [], esperado: new Date(Date.UTC(aa(x.d), mm(x.d) + 1, 0)).getUTCDate() }; P.push(cur); }
+      cur.dias.push(x);
+    }
+  }
+  for (const p of P) {
+    p.completo = p.dias.length === p.esperado;
+    const temMan = !!VAL_SEM[pg];
+    p.manSem = temMan && !p.dias.every(x => x.d >= MNS_INI && x.d <= MNS_ATE);       // nunca soma meia manobra: fica o NS de antes e avisa
+    p.temMan = temMan && !p.manSem;
+    p.val = p.dias.reduce((s, x) => soma(s, (p.manSem ? VAL_SEM : VAL)[pg](x)), zero());
+    if (pg === 'TOTAL') { const nTel = p.dias.filter(x => x.temTel).length; p.soCo = nTel === 0; p.pre = p.dias.length - nTel; }
+    p.ns = nsDe(p.val, pg);
+  }
+  return P;
+}
+const rotulo = p => S.per === 'DIA' ? diaCurto(p.ini)
+  : S.per === 'SEMANA' ? `${ddmm(p.ini)} a ${ddmm(p.fim)}`
+  : `${MESL[mm(p.ini)][0].toUpperCase() + MESL[mm(p.ini)].slice(1)}/${String(aa(p.ini)).slice(2)}`;
+const rotuloCurto = p => S.per === 'DIA' ? `${dd(p.ini)}/${MES[mm(p.ini)]}` : S.per === 'SEMANA' ? `${ddmm(p.ini)}–${ddmm(p.fim)}` : `${MES[mm(p.ini)]}/${String(aa(p.ini)).slice(2)}`;
+function subRotulo(p, ultimo) {
+  if (S.per === 'DIA') return ultimo ? 'último dia com dados' : WDL[p.dias[0].wd];
+  if (S.per === 'SEMANA') return p.completo ? 'semana completa' : `parcial · ${p.dias.length} de 7 dias`;
+  return p.completo ? 'mês completo' : `parcial · ${p.dias.length} de ${p.esperado} dias`;
+}
+const vsRotulo = p => S.per === 'DIA' ? diaCurto(p.ini) : S.per === 'SEMANA' ? 'semana anterior' : MESL[mm(p.ini)];
+const unid = () => S.per === 'DIA' ? 'dia' : S.per === 'SEMANA' ? 'semana' : 'mês';
+const porUnid = () => S.wd >= 0 && S.per === 'DIA' ? `só ${WDP[S.wd]}` : `por ${unid()}`;
+
+// ---------------- variações ----------------
+function varVol(a, b, completos) {
+  if (!completos || !b) return '<span class="neu">— período parcial</span>';
+  const x = (a - b) / b;   // receber mais = vermelho, como no app
+  return `<span class="${x > 0 ? 'dn' : 'up'}">${x > 0 ? '▲' : '▼'} ${pct(Math.abs(x))}</span>`;
+}
+function varQtd(a, b, completos) {   // atendidas e no corte: mais = verde
+  if (!completos || !b) return '<span class="neu">—</span>';
+  const x = (a - b) / b;
+  return `<span class="${x >= 0 ? 'up' : 'dn'}">${x >= 0 ? '▲' : '▼'} ${pct(Math.abs(x))}</span>`;
+}
+function varVolC(a, b, completos) {   // tabela: só seta e %, sem texto; receber mais = vermelho
+  if (!completos || !b) return '<span class="neu">—</span>';
+  const x = (a - b) / b;
+  return `<span class="${x > 0 ? 'dn' : 'up'}">${x > 0 ? '▲' : '▼'}${(Math.abs(x) * 100).toLocaleString('pt-BR', { maximumFractionDigits: 1, minimumFractionDigits: 1 })}%</span>`;
+}
+const varPP = (a, b) => a == null || b == null ? '<span class="neu">—</span>' : `<span class="${a >= b ? 'up' : 'dn'}">${a >= b ? '▲' : '▼'} ${pp(a - b)}</span>`;
+
+// ---------------- gráficos ----------------
+const W = 338, PW = 310;   // PW = largura das colunas; à direita fica a faixa do eixo (%)
+const LINHA = '#FF9901', LINHA_TXT = '#c46f00';   // linha do NS sobre as recebidas: laranja (como no app atual); texto num tom mais escuro para ler no branco
+// curva suave que passa por todos os pontos sem inventar pico nem vale (monótona, Fritsch-Carlson)
+function curva(p) {
+  if (p.length < 2) return '';
+  const n = p.length, d = [], m = [];
+  for (let i = 0; i < n - 1; i++) d.push((p[i + 1][1] - p[i][1]) / (p[i + 1][0] - p[i][0]));
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (let i = 1; i < n - 1; i++) m[i] = d[i - 1] * d[i] <= 0 ? 0 : (d[i - 1] + d[i]) / 2;
+  for (let i = 0; i < n - 1; i++) {
+    if (d[i] === 0) { m[i] = 0; m[i + 1] = 0; continue; }
+    const a = m[i] / d[i], b = m[i + 1] / d[i], h = a * a + b * b;
+    if (h > 9) { const t = 3 / Math.sqrt(h); m[i] = t * a * d[i]; m[i + 1] = t * b * d[i]; }
+  }
+  let c = `M${p[0][0]},${p[0][1]}`;
+  for (let i = 0; i < n - 1; i++) {
+    const dx = (p[i + 1][0] - p[i][0]) / 3;
+    c += ` C${p[i][0] + dx},${p[i][1] + m[i] * dx} ${p[i + 1][0] - dx},${p[i + 1][1] - m[i + 1] * dx} ${p[i + 1][0]},${p[i + 1][1]}`;
+  }
+  return c;
+}
+function geo(P, ini, k) { const cw = PW / 7, larg = cw * k, x0 = (PW - larg) / 2; return { cw, x0, bw: Math.min(30, cw * .52), cx: j => x0 + j * cw + cw / 2 }; }
+function eixoX(P, ini, k, g, H) {
+  let s = '';
+  for (let j = 0; j < k; j++) {
+    const p = P[ini + j], x = g.cx(j), sel = ini + j === S.sel, ast = p.completo ? '' : '*';
+    let a, b, dom = false;
+    if (S.per === 'DIA') { a = dd(p.ini); b = WD[p.dias[0].wd].toUpperCase(); dom = p.dias[0].wd === 0; }
+    else if (S.per === 'SEMANA') { a = ddmm(p.ini) + ast; b = 'a ' + ddmm(p.fim); }
+    else { a = MES[mm(p.ini)] + ast; b = String(aa(p.ini)); }
+    s += `<text x="${x}" y="${H - 16}" text-anchor="middle" font-size="12" font-weight="${sel ? 800 : 650}" fill="${sel ? '#642A90' : '#1f1530'}">${a}</text>`;
+    s += `<text x="${x}" y="${H - 4}" text-anchor="middle" font-size="9" fill="${dom ? '#c41a60' : '#9a90a8'}" font-weight="600" letter-spacing=".3">${b}</text>`;
+  }
+  return s;
+}
+function colunas(P, ini, k, g, H) {   // destaque do período selecionado
+  let s = '';
+  for (let j = 0; j < k; j++) if (ini + j === S.sel) s += `<rect x="${g.cx(j) - g.cw / 2 + 2}" y="1" width="${g.cw - 4}" height="${H - 2}" rx="10" fill="#f6f1fa" stroke="#d5bfe7"/>`;
+  return s;
+}
+function toques(P, ini, k, g, H) {
+  let s = '';
+  for (let j = 0; j < k; j++) s += `<rect class="col" data-i="${ini + j}" x="${g.cx(j) - g.cw / 2}" y="0" width="${g.cw}" height="${H}" fill="transparent"><title>${rotulo(P[ini + j])}</title></rect>`;
+  return s;
+}
+const halo = 'stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"';
+// semana ou mês em aberto: faixas diagonais brancas por cima da barra (como no app)
+const hachDef = id => `<defs><pattern id="${id}" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2.6" height="6" fill="#fff" opacity=".6"/></pattern></defs>`;
+
+// NS por período: barras na cor do status, linha da meta
+function chartNS(P, ini, k) {
+  const H = 228, top = 22, nsH = 170, lo = .6, hi = 1, base = top + nsH, g = geo(P, ini, k);
+  const y = v => base - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * nsH;
+  let s = colunas(P, ini, k, g, H);
+  for (const v of [.6, .7, .9, 1]) s += `<line x1="0" x2="${PW}" y1="${y(v)}" y2="${y(v)}" stroke="#f0ebf5"/>`;
+  s += `<line x1="0" x2="${PW}" y1="${base}" y2="${base}" stroke="#e6e0ee"/>`;
+  const M = metaDe(), ticks = [...new Set([.6, .7, .8, .9, 1, M])].filter(v => Math.abs(v - M) < 1e-9 || Math.abs(v - M) >= .04);
+  s += `<line x1="0" x2="${PW}" y1="${y(M)}" y2="${y(M)}" stroke="#1f1530" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55"/>`;
+  for (const v of ticks) { const eM = Math.abs(v - M) < 1e-9; s += `<text x="${W}" y="${y(v) + 3.5}" text-anchor="end" font-size="9.5" fill="${eM ? '#1f1530' : '#9a90a8'}" font-weight="${eM ? 700 : 500}">${pct0(v)}</text>`; }
+  for (let j = 0; j < k; j++) {
+    const p = P[ini + j], x = g.cx(j), sel = ini + j === S.sel;
+    if (p.ns == null) continue;
+    const bx = `x="${x - g.bw / 2}" y="${y(p.ns)}" width="${g.bw}" height="${base - y(p.ns)}" rx="5"`;
+    s += `<g class="bar" style="animation-delay:${j * 35}ms"><rect ${bx} fill="${COR[sta(p.ns)]}" opacity="${sel ? 1 : .9}"/>${p.completo ? '' : `<rect class="hach" ${bx} fill="url(#hachN)"/>`}</g>`;
+    s += `<text x="${x}" y="${y(p.ns) - 6}" text-anchor="middle" font-size="11.5" font-weight="${sel ? 800 : 650}" fill="#1f1530" ${halo}>${n1(p.ns)}</text>`;
+  }
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="NS ${porUnid()}">${hachDef('hachN')}${s}${eixoX(P, ini, k, g, H)}${toques(P, ini, k, g, H)}</svg>`;
+}
+// cor da barra de volume: CO sempre roxo escuro e TEL roxo claro, as mesmas cores do Todos
+const corVol = pg => pg === 'CO' ? '#642A90' : '#b48fd3';
+function pilha(p) {
+  const pg = pagina(), t = (f) => p.dias.reduce((s, x) => s + f(x), 0);
+  if (pg === 'TOTAL') return [[t(x => x.co.v), '#642A90'], [t(x => x.tel.v), '#b48fd3']];
+  if (pg === 'MAN') return DISP.FRT ? [[t(x => x.man.v), '#642A90'], [t(x => x.rob.v), '#FF9901']] : [[p.val.v, '#642A90']];
+  return [[p.val.v, corVol(pg)]];
+}
+// Recebidas (ou solicitações) por período + a linha do NS cruzando as barras (eixo % à direita)
+function chartVol(P, ini, k) {
+  const H = 252, top = 24, aH = 172, base = top + aH, g = geo(P, ini, k), lo = .6, hi = 1;
+  const yNs = v => base - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * aH;
+  const pil = Array.from({ length: k }, (_, j) => pilha(P[ini + j]));
+  const tots = pil.map(ps => ps.reduce((s, q) => s + q[0], 0)), vMax = Math.max(1, ...tots), vH = aH * .78;
+  let s = colunas(P, ini, k, g, H);
+  s += `<line x1="0" x2="${PW}" y1="${base}" y2="${base}" stroke="#e6e0ee"/>`;
+  for (const v of [.6, .7, .8, .9, 1]) s += `<text x="${W}" y="${yNs(v) + 3.5}" text-anchor="end" font-size="9.5" fill="${LINHA_TXT}" opacity=".85" font-weight="500">${v * 100}%</text>`;
+  const topos = [];
+  for (let j = 0; j < k; j++) {
+    const p = P[ini + j], x = g.cx(j), sel = ini + j === S.sel;
+    // pilha com cantos arredondados só nas pontas (topo e base): as partes se encontram retas, contínuas
+    let yy = base, seg = '';
+    for (const [v, cor] of pil[j]) { const h = v / vMax * vH; yy -= h; seg += `<rect x="${x - g.bw / 2}" y="${yy}" width="${g.bw}" height="${h + .6}" fill="${cor}"/>`; }
+    topos.push(yy);
+    const id = `pv${ini + j}`, alt = base - yy;
+    s += `<clipPath id="${id}"><rect x="${x - g.bw / 2}" y="${yy}" width="${g.bw}" height="${alt}" rx="${Math.min(5, alt / 2)}"/></clipPath>`;
+    s += `<g class="bar" opacity="${sel ? 1 : .78}" style="animation-delay:${j * 35}ms"><g clip-path="url(#${id})">${seg}${p.completo ? '' : `<rect class="hach" x="${x - g.bw / 2}" y="${yy}" width="${g.bw}" height="${alt}" fill="url(#hachV)"/>`}</g></g>`;
+  }
+  // linha do NS
+  const pts = [];
+  for (let j = 0; j < k; j++) { const p = P[ini + j]; if (p.ns != null) pts.push([g.cx(j), yNs(p.ns), j, p]); }
+  if (pts.length > 1) { const c = curva(pts); s += `<path d="${c}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/><path class="linha" d="${c}" fill="none" stroke="${LINHA}" stroke-width="2.6" stroke-linecap="round"/>`; }
+  // volume: numa faixa própria logo abaixo da base (nunca briga com a linha); NS: acima do ponto, numa etiqueta na cor do status
+  for (let j = 0; j < k; j++) {
+    const x = g.cx(j), sel = ini + j === S.sel;
+    s += `<text class="vol" x="${x}" y="${base + 13}" text-anchor="middle" font-size="${tots[j] >= 100000 ? 9 : 10}" fill="#1f1530" font-weight="${sel ? 800 : 600}">${fmt(tots[j])}</text>`;
+  }
+  for (const [x, yy, j, p] of pts) {
+    const sel = ini + j === S.sel, st = sta(p.ns), yl = yy - 20 < top - 18 ? yy + 8 : yy - 20;
+    s += `<circle cx="${x}" cy="${yy}" r="${sel ? 5 : 4}" fill="#fff" stroke="${LINHA}" stroke-width="2.2"/>`;
+    s += `<rect class="etq" x="${x - 17}" y="${yl}" width="34" height="15" rx="7.5" fill="${COR_FUNDO[st]}"/>`;
+    s += `<text x="${x}" y="${yl + 11.2}" text-anchor="middle" font-size="11" font-weight="800" fill="${COR_FORTE[st]}">${n1(p.ns)}</text>`;
+  }
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Volume e NS ${porUnid()}">${hachDef('hachV')}${s}${eixoX(P, ini, k, g, H)}${toques(P, ini, k, g, H)}</svg>`;
+}
+
+// ---------------- blocos ----------------
+function cardNS(P, ini, k) {
+  const pg = pagina(), cur = P[S.sel], prev = P[S.sel - 1], ult = S.sel === P.length - 1;
+  const C = corteDe(), M = metaDe();
+  const tit = pg === 'COE' ? `NS ${C} min · sobre recebidas` : `NS ${C} min${cur.temMan ? ' · com manobra' : ''}`;
+  const tagTel = pg !== 'TOTAL' ? '' : cur.soCo ? ' <span class="tag">só CO</span>' : cur.pre > 0 ? ` <span class="tag">TEL desde ${ddmm(TEL_INI)}</span>` : '';
+  const ns = cur.ns, mk = (M - .6) / .4 * 100, fill = (Math.max(.6, Math.min(1, ns)) - .6) / .4 * 100, dist = ns - M;
+  const completos = cur.completo && prev && prev.completo;
+  const vol = pg === 'MAN' ? 'Manobras' : 'Recebidas';
+  const kv = pg === 'MAN' ? [['Manobras', cur.val.v, prev && prev.val.v, varVol], [`Em ${C} min`, cur.val.a, prev && prev.val.a, varQtd],
+              [`Acima de ${C} min`, cur.val.v - cur.val.a, prev && prev.val.v - prev.val.a, varVol]] :
+             [['Recebidas', cur.val.v, prev && prev.val.v, varVol],
+              [cur.temMan ? 'Atend. + manobras' : 'Atendidas', cur.val.t, prev && prev.val.t, varQtd],
+              [`Em ${C} min`, cur.val.a, prev && prev.val.a, varQtd]];
+  const temParcial = P.slice(ini, ini + k).some(p => !p.completo);
+  const legParc = `<span><i class="hch"></i>${S.per === 'MES' ? 'mês' : 'semana'} em aberto (parcial)</span>`;
+  const legVol = pg === 'TOTAL' ? '<span><i style="background:#642A90"></i>CO</span><span><i style="background:#b48fd3"></i>TEL</span>'
+    : pg === 'MAN' ? (DISP.FRT ? '<span><i style="background:#642A90"></i>Humano</span><span><i style="background:#FF9901"></i>Robô</span>' : '<span><i style="background:#642A90"></i>Manobras</span>')
+    : `<span><i style="background:${corVol(pg)}"></i>${pg === 'CO' ? 'CO' : pg === 'TEL' ? 'TEL' : vol}</span>`;
+  const legLinha = `<span><svg width="22" height="10" style="vertical-align:-1px;margin-right:4px"><path d="M1,7 C6,7 7,3 11,3 S16,7 21,6" fill="none" stroke="${LINHA}" stroke-width="2.4" stroke-linecap="round"/><circle cx="11" cy="5" r="3.2" fill="#fff" stroke="${LINHA}" stroke-width="2"/></svg>NS ${C} min (eixo à direita)</span>`;
+  const wdMenu = S.per !== 'DIA' ? '' : `<div class="wdbox"><button class="chip${S.wd >= 0 ? ' on' : ''}" data-act="menu" aria-haspopup="menu" aria-expanded="${S.menu}">${S.wd < 0 ? 'Todos os dias' : 'Só ' + WDP[S.wd]} ${IC.dd}</button>
+    ${S.menu ? `<div class="menu" role="menu"><button data-wd="-1" class="${S.wd < 0 ? 'on' : ''}">Todos os dias ${S.wd < 0 ? IC.ck : ''}</button><hr>${[1, 2, 3, 4, 5, 6, 0].map(w => `<button data-wd="${w}" class="${S.wd === w ? 'on' : ''}">Só ${WDP[w]} ${S.wd === w ? IC.ck : ''}</button>`).join('')}</div>` : ''}</div>`;
+  return `<section class="card">
+   <div class="ch"><div class="nav"><button class="a" data-act="prev" ${S.sel === 0 ? 'disabled' : ''} aria-label="${unid()} anterior">${IC.l}</button><span class="d">${rotulo(cur)}<small>${subRotulo(cur, ult)}</small></span><button class="a" data-act="next" ${ult ? 'disabled' : ''} aria-label="próximo ${unid()}">${IC.r}</button></div>${wdMenu}</div>
+   <div class="lbl">${tit}${tagTel}</div>
+   <div class="hero"><div class="big num">${pct(ns)}</div><div style="padding-bottom:5px"><span class="pill ${sta(ns)}">${staTxt(ns)}</span></div></div>
+   <div class="vs">${prev ? `${varPP(ns, prev.ns)} vs ${vsRotulo(prev)} · ` : ''}<b class="${dist >= 0 ? 'up' : 'dn'}">${pp(dist)} ${dist >= 0 ? 'acima' : 'abaixo'} da meta</b></div>
+   <div style="margin-top:10px"><div class="mtrack"><div class="mfill" style="width:${fill}%;background:${COR[sta(ns)]}"></div><div class="mmark" style="left:${mk}%"></div></div>
+   <div class="mleg"><span style="left:0">60%</span><span style="left:${mk}%;transform:translateX(-50%)">meta ${pct0(M)}</span><span style="right:0">100%</span></div></div>
+   <div class="divi"><div class="lbl"><span>${vol} ${porUnid()}</span></div>${chartVol(P, ini, k)}
+     <div class="leg">${legVol}${legLinha}${temParcial ? legParc : ''}</div></div>
+   <div class="divi"><div class="lbl"><span>NS ${C} min ${porUnid()}</span></div>${chartNS(P, ini, k)}
+     <div class="leg"><span><i style="background:#99CC33"></i>Meta atingida</span><span><i style="background:#FF9901"></i>Em atenção</span><span><i style="background:#EC357D"></i>Crítico</span><span>- - meta ${pct0(M)}</span>${temParcial ? legParc : ''}</div>
+     <div class="hint">Toque numa coluna ou numa linha da tabela, ou use ‹ ›, para trocar ${S.per === 'MES' ? 'o mês' : S.per === 'SEMANA' ? 'a semana' : 'o dia'}. A página inteira acompanha.</div></div>
+   <div class="divi"><div class="stats">${kv.map(([kk, a, b, fv]) => `<div class="st"><div class="k">${kk}</div><div class="v num">${fmt(a)}</div><div class="x">${prev ? fv(a, b, completos) : '<span class="neu">—</span>'}</div></div>`).join('')}</div></div>
+  </section>`;
+}
+
+// NS com manobra (CO e Todos): o geral é o do card acima; aqui, ao lado, o sem manobra e o só da manobra, com humano e robô
+function secManobraNs(p, q) {
+  const C = corteDe(), M = metaDe();
+  if (p.manSem) return `<div class="sec"><div class="lbl"><span>NS com manobra</span></div><div class="note" style="margin-top:6px">A manobra deste período ainda não chegou completa: o NS acima é o de antes (voz e chat, sem manobra).</div></div>`;
+  const pg = pagina(), sm = d => d.reduce((s, x) => soma(s, VAL_SEM[pg](x)), zero()), mn = d => d.reduce((s, x) => soma(s, manDia(x)), zero());
+  const um = r => ({ g: r.ns, s: (o => o.a / o.t)(sm(r.dias)), m: (o => o.a / o.t)(mn(r.dias)) });
+  const a = um(p), b = q && q.temMan ? um(q) : null, mh = p.dias.reduce((s, x) => s + x.man.t, 0), mr = p.dias.reduce((s, x) => s + x.rob.t, 0), m = mn(p.dias);
+  const d = (x, y) => y == null ? '<span class="neu">—</span>' : varPP(x, y);
+  const bx = (tt, v, dv, rod) => `<div class="mb"><div class="k">${tt}</div><div class="v num">${pct(v)}</div><div class="x">${dv}</div>${rod}</div>`;
+  return `<div class="sec"><div class="lbl"><span>NS com manobra</span><span>${q && q.temMan ? 'vs ' + vsRotulo(q) : ''}</span></div>
+    <div class="mtri">${bx('Geral', a.g, d(a.g, b && b.g), `<span class="pill ${sta(a.g, M)}">${staTxt(a.g, M)}</span>`)}${bx('Sem manobra', a.s, d(a.s, b && b.s), '<small>voz e chat</small>')}${bx('Manobra', a.m, d(a.m, b && b.m), '<small>humano + robô</small>')}</div>
+    <div class="hint">Geral = (voz/chat no corte + manobras até ${C} min) ÷ (atendidas + manobras): ${fmt(m.t)} manobras (humano ${fmt(mh)} · robô ${fmt(mr)}), ${fmt(m.a)} até ${C} min.</div></div>`;
+}
+// variação pequena embaixo de cada número da Composição: volume em % (receber mais = vermelho), NS em p.p.; sempre contra o período anterior do mesmo tipo
+const vMiniVol = (a, b, ok) => b == null ? '' : varVolC(a, b, ok);
+const vMiniPP = (a, b) => (a == null || b == null || !isFinite(a) || !isFinite(b)) ? '' : varPP(a, b);
+function linhaC(cor, nome, sub, q, qs, ns, alvo, m, vq, vns) {
+  const tag = alvo ? `button data-fr="${alvo}"` : 'div';
+  const qx = [qs, vq].filter(Boolean).join(' · ');
+  const nsx = ns != null ? `<span class="nsx"><span class="pill ${sta(ns, m)} num">${pct(ns)}</span>${vns ? `<small>${vns}</small>` : ''}</span>` : '<span></span>';
+  return `<${tag} class="rowc"><span class="dot" style="background:${cor}"></span><span class="n">${nome}${sub ? `<small>${sub}</small>` : ''}</span><span class="q num">${q}${qx ? `<small>${qx}</small>` : ''}</span>${nsx}</${alvo ? 'button' : 'div'}>`;
+}
+function blocoCanais(p, quem, dias = p.dias, diasQ = null, ok = false) {
+  const valores = ds => {
+    const t = f => ds.reduce((s, x) => s + f(x), 0);
+    return quem === 'CO' ? [['Voz', t(x => x.can.voz)], ['Vivo +', t(x => x.can.vivo)], ['Chat', t(x => x.can.chat)]]
+      : quem === 'TEL' ? [['Voz', t(x => x.tel.v)]]
+      : [['Voz', t(x => x.can.voz + x.tel.v)], ['Vivo +', t(x => x.can.vivo)], ['Chat', t(x => x.can.chat)]];
+  };
+  const vals = valores(dias), ant = diasQ && diasQ.length ? valores(diasQ) : null;
+  const tot = vals.reduce((s, x) => s + x[1], 0) || 1, cores = ['#642A90', '#b48fd3', '#d5bfe7'];
+  return `<div class="stack">${vals.map((x, j) => `<span style="width:${x[1] / tot * 100}%;background:${cores[j]}"></span>`).join('')}</div>
+   ${vals.map((x, j) => linhaC(cores[j], x[0], '', fmt(x[1]), pct(x[1] / tot), null, null, null, ant ? vMiniVol(x[1], ant[j][1], ok) : '')).join('')}`;
+}
+// NS de humano e robô como série (aba Manobra): as mesmas colunas dos gráficos, uma linha por período, a selecionada em destaque
+function serieHumanoRobo() {
+  const { ini, k } = janela(), C = corteDe('MAN'), linhas = [];
+  for (let i = ini + k - 1; i >= ini; i--) {
+    const p = P[i], sm = f => p.dias.reduce((s, x) => soma(s, f(x)), zero()), h = sm(x => x.man), r = sm(x => x.rob), T = soma(h, r), ast = p.completo ? '' : '*';
+    const rot = S.per === 'DIA' ? `${dd(p.ini)}/${MES[mm(p.ini)]} <small>${WD[p.dias[0].wd]}</small>` : S.per === 'SEMANA' ? `${ddmm(p.ini)}${ast}` : rotuloCurto(p) + ast;
+    const nc = o => `<td><span class="pill ${sta(o.a / o.t, metaDe('MAN'))} num">${pct(o.a / o.t)}</span></td>`;
+    linhas.push(`<tr data-i="${i}" class="${i === S.sel ? 'sel' : ''}"><td>${rot}</td>${nc(h)}${nc(r)}${nc(T)}</tr>`);
+  }
+  return `<div class="sec"><div class="lbl"><span>NS humano × robô ${porUnid()}</span><span>NS ${C} min</span></div>
+    <table class="mt ser"><thead><tr><th>${{ DIA: 'Dia', SEMANA: 'Semana', MES: 'Mês' }[S.per]}</th><th>Humano</th><th>Robô</th><th>Total</th></tr></thead><tbody>${linhas.join('')}</tbody></table>
+    <div class="hint">Mostra quedas de um dos lados que o total esconde. Toque numa linha para abrir o período.</div></div>`;
+}
+function cardComposicao(P) {
+  const pg = pagina(), p = P[S.sel], q = P[S.sel - 1], t = f => p.dias.reduce((s, x) => soma(s, f(x)), zero());
+  const ok = !!q && p.completo && q.completo;            // variação de volume só entre períodos completos (como no card principal)
+  const tit = `<div class="ch"><h2>Composição · ${rotuloCurto(p)}</h2></div>`;
+  const fCo = r => r.manSem ? (x => x.co) : coCom;        // CO com ou sem a manobra, conforme o período
+  if (pg === 'TOTAL') {
+    if (p.soCo) return `<section class="card">${tit}${secManobraNs(p, q)}<div class="sec"><div class="note">Período antes da TEL (indicadores dela desde ${ddmm(TEL_INI)}): o B2C aqui é só o CO, sem divisão por frente, canal e acionamentos.</div></div></section>`;
+    const dT = p.dias.filter(x => x.temTel), tT = f => dT.reduce((s, x) => soma(s, f(x)), zero()), nosDias = p.pre > 0 ? ` · nos dias com TEL (desde ${ddmm(TEL_INI)})` : '';
+    const co = tT(fCo(p)), te = tT(x => x.tel), tot = co.v + te.v, m = DISP.MAN ? tT(manDia).v : 0;
+    // anterior: só compara quando os dois períodos têm TEL em todos os dias (senão seriam bases diferentes)
+    const okT = !!q && !q.soCo && p.pre === 0 && q.pre === 0, dTq = okT ? q.dias : null, tQ = f => dTq.reduce((s, x) => soma(s, f(x)), zero());
+    const coQ = okT ? tQ(fCo(q)) : null, teQ = okT ? tQ(x => x.tel) : null, mQ = okT && DISP.MAN ? tQ(manDia).v : 0;
+    const mesmaRegra = okT && p.temMan === q.temMan;
+    const acion = !DISP.MAN ? '' : `<div class="sec"><button class="foot" data-tab="MAN"><span>Acionamentos${nosDias ? '<small> (dias com TEL)</small>' : ''}<br><small>${fmt(tot)} recebidas + ${fmt(m)} manobras finalizadas${okT ? ' · ' + vMiniVol(tot + m, coQ.v + teQ.v + mQ, ok) : ''}</small></span><b class="num" style="font-size:20px">${fmt(tot + m)}</b></button></div>`;
+    return `<section class="card">${tit}${secManobraNs(p, q)}
+     <div class="sec"><div class="lbl"><span>Por frente${nosDias}</span><span>recebidas · NS</span></div>
+      <div class="stack"><span style="width:${co.v / tot * 100}%;background:#642A90"></span><span style="width:${te.v / tot * 100}%;background:#b48fd3"></span></div>
+      ${linhaC('#642A90', 'CO', pct(co.v / tot) + ' do B2C · toque para abrir', fmt(co.v), '', co.a / co.t, 'CO', metaDe('CO'), okT ? vMiniVol(co.v, coQ.v, ok) : '', mesmaRegra ? vMiniPP(co.a / co.t, coQ.a / coQ.t) : '')}
+      ${DISP.TEL ? linhaC('#b48fd3', 'TEL', pct(te.v / tot) + ' do B2C · toque para abrir', fmt(te.v), '', te.a / te.t, 'TEL', metaDe('TEL'), okT ? vMiniVol(te.v, teQ.v, ok) : '', okT ? vMiniPP(te.a / te.t, teQ.a / teQ.t) : '') : ''}</div>
+     <div class="sec"><div class="lbl"><span>Por canal${nosDias}</span><span>recebidas</span></div>${blocoCanais(p, 'TOTAL', dT, dTq, ok)}</div>
+     ${acion}
+    </section>`;
+  }
+  if (pg === 'CO' || pg === 'TEL') {
+    const dT = p.dias.filter(x => x.temTel), tT = f => dT.reduce((s, x) => soma(s, f(x)), zero());
+    const me = pg === 'CO' ? tT(x => x.co) : tT(x => x.tel), tot = tT(x => soma(x.co, x.tel)).v, parcTel = pg === 'CO' && dT.length && dT.length < p.dias.length;
+    const okT = !!q && dT.length === p.dias.length && q.dias.every(x => x.temTel), tQ = f => q.dias.reduce((s, x) => soma(s, f(x)), zero());
+    const shQ = okT ? (pg === 'CO' ? tQ(x => x.co).v : tQ(x => x.tel).v) / tQ(x => soma(x.co, x.tel)).v : null;
+    const part = !dT.length || !DISP.TEL ? '' : `<button class="foot" data-fr="TOTAL" style="margin-top:12px"><span>Participação no B2C${parcTel ? '<small> (dias com TEL)</small>' : ''}<br><small>${fmt(me.v)} de ${fmt(tot)} recebidas · toque para ver o total${shQ != null ? ' · ' + vMiniPP(me.v / tot, shQ) : ''}</small></span><b class="num" style="font-size:20px">${pct(me.v / tot)}</b></button>`;
+    return `<section class="card">${tit}${pg === 'CO' ? secManobraNs(p, q) : ''}<div class="sec"><div class="lbl"><span>Por canal</span><span>recebidas</span></div>${blocoCanais(p, pg, p.dias, q ? q.dias : null, ok)}</div>
+      ${part}</section>`;
+  }
+  if (pg === 'MAN') {
+    if (!DISP.FRT) return '';   // sem o campo "manobra": não há divisão humano × robô (como o COE, a aba fica sem Composição)
+    const h = t(x => x.man), r = t(x => x.rob), T = soma(h, r), tq = f => q.dias.reduce((s, x) => soma(s, f(x)), zero());
+    const hq = q ? tq(x => x.man) : null, rq = q ? tq(x => x.rob) : null, Tq = q ? soma(hq, rq) : null;
+    const c = (x, xq) => `<td class="num">${fmt(x)}${xq != null ? `<small class="vv">${vMiniVol(x, xq, ok)}</small>` : ''}</td>`;
+    const nc = (o, oq) => `<td><span class="pill ${sta(o.a / o.t)} num">${pct(o.a / o.t)}</span>${oq ? `<small class="vv">${vMiniPP(o.a / o.t, oq.a / oq.t)}</small>` : ''}</td>`;
+    return `<section class="card">${tit}
+      <div class="lbl" style="display:flex;justify-content:space-between"><span>Manobra · humano × robô</span><span>manobras</span></div>
+      <div class="stack"><span style="width:${h.v / T.v * 100}%;background:#642A90"></span><span style="width:${r.v / T.v * 100}%;background:#FF9901"></span></div>
+      <div class="leg" style="justify-content:space-between;font-size:13px;margin:-4px 0 4px"><span><i style="background:#642A90"></i><b>Humano</b> ${pct(h.v / T.v)}</span><span><i style="background:#FF9901"></i><b>Robô</b> ${pct(r.v / T.v)}</span></div>
+      <table class="mt" style="margin-top:10px"><thead><tr><th></th><th>Humano</th><th>Robô</th><th>Total</th></tr></thead><tbody>
+       <tr><td>Manobras</td>${c(h.v, hq && hq.v)}${c(r.v, rq && rq.v)}${c(T.v, Tq && Tq.v)}</tr>
+       <tr><td>Em ${corteDe('MAN')} min</td>${c(h.a)}${c(r.a)}${c(T.a)}</tr>
+       <tr><td>NS</td>${nc(h, hq)}${nc(r, rq)}${nc(T, Tq)}</tr></tbody></table>
+      ${q ? `<div class="hint">Embaixo de cada número: variação contra ${vsRotulo(q)}.</div>` : ''}
+      ${serieHumanoRobo()}
+      <div class="note">Regra do BI: manobras finalizadas (humano + robô), pelo dia da finalização. NS = manobras com espera até ${corteDe('MAN')} min ÷ manobras; o NS da aba é o do <b>total</b>.</div></section>`;
+  }
+  return '';   // COE: sem composição
+}
+function cardTabela(P, ini, k) {
+  const pg = pagina(), idx = [];
+  if (S.todos) for (let i = P.length - 1; i >= 0; i--) idx.push(i);
+  else for (let i = ini + k - 1; i >= ini; i--) idx.push(i);
+  const nome = S.per === 'DIA' ? 'Dias' : S.per === 'SEMANA' ? 'Semanas' : 'Meses';
+  const lin = idx.map(i => {
+    const p = P[i], q = P[i - 1];
+    const ast = p.completo ? '' : '*';
+    const a = S.per === 'DIA' ? `${dd(p.ini)}/${MES[mm(p.ini)]} <small>${WD[p.dias[0].wd]}</small>`
+      : S.per === 'SEMANA' ? `${ddmm(p.ini)}${ast}<small class="ate2">a ${ddmm(p.fim)}</small>` : rotuloCurto(p) + ast;
+    const dz = S.per === 'DIA' ? '' : `<td class="num dz${p.completo ? '' : ' parc'}">${p.dias.length}/${p.esperado}</td>`;
+    return `<tr data-i="${i}" class="${i === S.sel ? 'sel' : ''}"><td>${a}</td>${dz}<td class="num">${fmt(p.val.v)}</td><td class="num vr">${q ? varVolC(p.val.v, q.val.v, p.completo && q.completo) : '—'}</td><td><span class="pill ${sta(p.ns)} num">${pct(p.ns)}</span></td><td class="num vr">${q ? varPP(p.ns, q.ns).replace(' p.p.', '') : '—'}</td></tr>`;
+  }).join('');
+  return `<section class="card"><div class="ch"><h2>${nome}${S.wd >= 0 && S.per === 'DIA' ? ' · só ' + WDP[S.wd] : ''}</h2><button class="chip" data-act="todos">${S.todos ? 'Ver menos' : `Ver todos (${P.length})`} ${S.todos ? '' : IC.r}</button></div>
+   <table><thead><tr><th>${nome.slice(0, -1).replace('Mese', 'Mês')}</th>${S.per === 'DIA' ? '' : '<th>Dias</th>'}<th>${pg === 'MAN' ? 'Manob.' : 'Receb.'}</th><th>Var.</th><th>NS</th><th>Var. NS</th></tr></thead><tbody>${lin}</tbody></table>
+   <div class="hint">Var. = variação ${pg === 'MAN' ? 'das manobras' : 'das recebidas'} (%) · Var. NS = em pontos percentuais; sempre contra ${S.per === 'DIA' ? (S.wd >= 0 ? 'o mesmo dia da semana anterior' : 'o dia anterior') : S.per === 'SEMANA' ? 'a semana anterior' : 'o mês anterior'}.${S.per === 'DIA' ? '' : ` Dias = dias com dados de ${S.per === 'MES' ? 'cada mês' : 'cada semana'} ${S.per === 'MES' ? '(15/30 = só 15 dias do mês)' : '(1/7 = só 1 dia da semana)'}.`}${P.some(p => !p.completo) ? ' * período parcial.' : ''}</div></section>`;
+}
+
+// ---------------- seletor de frente do B2C (Todos · CO · TEL): dentro da página, rola junto ----------------
+function seletorFrente() {
+  if (S.tab !== 'B2C') return '';
+  return `<div class="seg frsel" id="segFr" role="tablist" aria-label="Frente do B2C">${[['TOTAL', 'Todos'], ['CO', 'CO'], ['TEL', 'TEL']].filter(([id]) => id !== 'TEL' || DISP.TEL).map(([id, t]) => `<button data-fr="${id}" role="tab" aria-selected="${S.fr === id}" class="${S.fr === id ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+}
+
+// ---------------- atualização das bases: faixa fina, igual em todas as páginas ----------------
+// Recolhida: só "Bases atualizadas" (verde, com ✓) ou "Bases desatualizadas" + quantas de quantas (laranja). Tocar abre o detalhe.
+function faixaBases() {
+  const seg = BASES.segmentos[pagina() === 'COE' ? 'COE' : 'B2C'];
+  if (!seg || !seg.bases.length) return '';
+  const atr = seg.bases.filter(x => x.atrasada).length, warn = atr > 0;
+  const qh = iso => `${iso.slice(8, 10)}/${iso.slice(5, 7)} ${iso.slice(11, 16)}`;
+  const ha = iso => { const m = Math.round((Date.parse(BASES.coletado_em) - Date.parse(iso)) / 60000); if (!isFinite(m) || m < 0) return ''; const h = Math.floor(m / 60); return h >= 24 ? `há ${Math.floor(h / 24)} d${h % 24 ? ' ' + h % 24 + ' h' : ''}` : h ? `há ${h} h${m % 60 ? ' ' + String(m % 60).padStart(2, '0') + ' min' : ''}` : `há ${m} min`; };
+  const linhas = seg.bases.map(x => {
+    const q = !x.ultimo ? 'sem registro' : x.precisao === 'dia' ? `dados até ${x.ultimo.slice(8, 10)}/${x.ultimo.slice(5, 7)}` : qh(x.ultimo);
+    const r = x.ultimo && x.precisao !== 'dia' ? ha(x.ultimo) : '';
+    return `<div class="base${x.atrasada ? ' atr' : ''}"><i class="pt"></i><span class="n">${x.nome}</span><span class="h">${q}${r ? `<small>${r}</small>` : ''}</span></div>`;
+  }).join('');
+  const ic = warn
+    ? '<svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#FF9901"/><path d="M8 4v5" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="8" cy="11.8" r="1.1" fill="#fff"/></svg>'
+    : '<svg class="ic" viewBox="0 0 16 16"><circle cx="8" cy="8" r="8" fill="#99CC33"/><path d="M4.6 8.3l2.2 2.2 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  return `<div class="bstrip${warn ? ' warn' : ''}" role="group" aria-label="Atualização das bases">
+    <button data-act="bases" aria-expanded="${S.basesAberto}">${ic}<span class="tx">${warn ? 'Bases desatualizadas' : 'Bases atualizadas'}</span><span class="ate">dados até ${ddmm(FIM)}</span>${warn ? `<span class="cnt" aria-label="${atr} de ${seg.bases.length} bases desatualizadas">${atr}/${seg.bases.length}</span>` : ''}<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
+    ${S.basesAberto ? `<div class="det"><div class="pub">Dados até <b>${ddmm(FIM)}/${FIM.slice(2, 4)}</b> · publicado ${PUBLICADO}</div>${linhas}<div class="nota">Hora do último registro de cada base, na coleta de ${qh(BASES.coletado_em)}. O NS é do dia anterior: poucas horas de diferença entre as bases é normal.</div></div>` : ''}
+  </div>`;
+}
+
+// ---------------- problemas sistêmicos (o mesmo card do app, mesmas colunas dos gráficos) ----------------
+const SIS = window.NSSistemas, SIS_DADOS = SIS ? SIS.ler(SIS_TXT) : null;
+function sisItens(P, ini, k) {
+  const out = [];
+  for (let j = 0; j < k; j++) { const p = P[ini + j]; out.push({ inicio: p.ini, tipo: S.per, diasPeriodo: p.esperado, completo: p.completo, ordem: String(ini + j) }); }
+  return out;
+}
+function cardSistemas(P, ini, k) {
+  if (!SIS || !SIS_DADOS || !SIS_DADOS.itens.length) return '';
+  return SIS.card(SIS_DADOS, sisItens(P, ini, k), { modo: S.per, sel: String(S.sel), filtro: S.per === 'DIA' && S.wd >= 0 ? WDP[S.wd] : null, erros: SIS_DADOS.erros, avisos: SIS_DADOS.avisos, aviso: '' });
+}
+function ligarSistemas(P, ini, k) {
+  if (!SIS || !SIS_DADOS) return;
+  SIS.ligar($('#main'), { dados: SIS_DADOS, items: sisItens(P, ini, k), rerender: () => { const y = scrollY; render(false); scrollTo(0, y); }, toggleSel: o => { S.sel = +o; const y = scrollY; render(false); scrollTo(0, y); } });
+}
+
+// ---------------- compartilhar: o mesmo conteúdo do app (imagem, WhatsApp e Teams), no visual novo ----------------
+const APP_URL = 'https://wro1984.github.io/CO_Painel/';
+const COR_TEAMS = { ok: '#5F8A12', warn: '#B36800', bad: '#C41A60' };
+const escH = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function rotuloMsg(p, per) {
+  const ast = p.completo ? '' : '*';
+  if (per === 'MES') return MES[mm(p.ini)][0].toUpperCase() + MES[mm(p.ini)].slice(1) + '/' + String(aa(p.ini)).slice(2) + ast;
+  if (per === 'DIA') return `${String(dd(p.ini)).padStart(2, '0')}/${MES[mm(p.ini)]} ${WD[p.dias[0].wd]}`;
+  return `${ddmm(p.ini)} a ${ddmm(p.fim)}${ast}`;
+}
+// o que está na tela: aba/frente, Dia/Semana/Mês, filtro de dia da semana, período selecionado e as colunas visíveis.
+// Comparações sempre no mesmo tipo: dia × dia anterior (ou o mesmo dia da semana anterior, com filtro), semana × semana, mês × mês.
+function janela() {
+  const k = Math.min(7, P.length), fim = Math.max(k - 1, Math.min(P.length - 1, S.fim)), ini = fim - k + 1;
+  return { ini, k };
+}
+function conteudoMsg() {
+  const pg = pagina(), C = corteDe(), { ini, k } = janela(), cur = P[S.sel], prev = P[S.sel - 1];
+  const vol = pg === 'MAN' ? 'Manobras' : 'Chamadas recebidas';
+  const plural = { DIA: S.wd >= 0 ? WDP[S.wd] : 'dias', SEMANA: 'semanas', MES: 'meses' }[S.per];
+  const tipo = { DIA: S.wd >= 0 ? `só ${WDP[S.wd]}` : 'dia', SEMANA: 'semana', MES: 'mês' }[S.per];
+  const vsTxt = !prev ? '' : S.per === 'DIA' ? (S.wd >= 0 ? `vs ${WD[prev.dias[0].wd]} anterior (${rotuloMsg(prev, 'DIA')})` : `vs dia anterior (${rotuloMsg(prev, 'DIA')})`) : S.per === 'SEMANA' ? `vs semana anterior (${rotuloMsg(prev, 'SEMANA')})` : `vs mês anterior (${rotuloMsg(prev, 'MES')})`;
+  const linhas = [];
+  for (let i = ini + k - 1; i >= ini; i--) {
+    const p = P[i], q = P[i - 1];
+    linhas.push({ sel: i === S.sel, lab: rotuloMsg(p, S.per), dias: S.per === 'DIA' ? '' : `${p.dias.length}/${p.esperado}`, num: fmt(p.val.v), ns: pct(p.ns), status: sta(p.ns),
+      vns: q ? `${p.ns >= q.ns ? '▲' : '▼'}${(Math.abs(p.ns - q.ns) * 100).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })}` : '—' });
+  }
+  return {
+    titulo: `${vol} x NS (${C} min${cur.temMan ? ' · com manobra' : ''}) · ${NOME_PG[pg]}${pg === 'TOTAL' && cur.soCo ? ' · só CO' : ''}`, tipo, plural, vol, C, pg,
+    sel: { rot: rotulo(cur) + (S.per === 'DIA' ? '' : ` (${subRotulo(cur, false)})`), ns: pct(cur.ns), status: sta(cur.ns), statusTxt: staTxt(cur.ns), vs: prev ? `${cur.ns >= prev.ns ? '▲' : '▼'} ${pp(cur.ns - prev.ns)} ${vsTxt}` : '',
+      meta: pct0(metaDe()), v: fmt(cur.val.v), t: fmt(cur.val.t), a: fmt(cur.val.a), lv: pg === 'MAN' ? 'Manobras' : 'Recebidas', lt: pg === 'MAN' ? '' : cur.temMan ? 'Atendidas + manobras' : 'Atendidas' },
+    bloco: { titulo: `${{ DIA: 'Diário', SEMANA: 'Semanal', MES: 'Mensal' }[S.per]}${S.wd >= 0 && S.per === 'DIA' ? ' · só ' + WDP[S.wd] : ''} – ${/^(semanas|segundas|terças|quartas|quintas|sextas)$/.test(plural) ? 'últimas' : 'últimos'} ${k} ${plural}`, col: { DIA: 'Dia', SEMANA: 'Semana', MES: 'Mês' }[S.per], linhas },
+    parcial: P.slice(ini, ini + k).some(p => !p.completo)
+  };
+}
+function textoWhats() {
+  const c = conteudoMsg(), s = c.sel, L = [`📊 *${c.titulo}*`, '', `📅 *${s.rot}*`, `NS ${c.C} min: *${s.ns}* · ${s.statusTxt} (meta ${s.meta})`];
+  if (s.vs) L.push(s.vs);
+  L.push(`${s.lv} ${s.v}${s.lt ? ` · ${s.lt} ${s.t}` : ''} · Em ${c.C} min ${s.a}`);
+  const b = c.bloco, lw = Math.max(...b.linhas.map(x => x.lab.length)), nw = Math.max(...b.linhas.map(x => x.num.length));
+  L.push('', `*${b.titulo}*`, ...b.linhas.map(x => `${x.sel ? '▶️' : '▫️'} ${x.lab.padEnd(lw)}${x.dias ? ' (' + x.dias + ')' : ''} → ${x.num.padStart(nw)} | *${x.ns}* ${x.vns}`));
+  L.push('', `_Var. do NS em p.p. contra ${c.tipo === 'semana' ? 'a semana anterior' : c.tipo === 'mês' ? 'o mês anterior' : c.tipo === 'dia' ? 'o dia anterior' : 'o mesmo dia da semana anterior'}._`);
+  if (c.parcial) L.push('* _parcial_');
+  L.push('', 'Fonte: ' + APP_URL);
+  return L.join('\n');
+}
+function textoSimples() { return textoWhats().replace(/\*(?!_)/g, '').replace(/_/g, ''); }
+function htmlTeams() {
+  const c = conteudoMsg(), s = c.sel, b = c.bloco;
+  const th = 'style="text-align:left;padding:4px 12px 4px 0;border-bottom:1px solid #D5BFE7;color:#642A90"', thR = th.replace('text-align:left', 'text-align:right');
+  const td = 'style="padding:3px 12px 3px 0"', tdR = 'style="text-align:right;padding:3px 12px 3px 0"';
+  let h = `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px"><p>📊 <b>${escH(c.titulo)}</b></p>`;
+  h += `<p>📅 <b>${escH(s.rot)}</b><br>NS ${c.C} min: <b style="color:${COR_TEAMS[s.status]}">${escH(s.ns)}</b> · ${escH(s.statusTxt)} (meta ${escH(s.meta)})${s.vs ? '<br>' + escH(s.vs) : ''}<br>${escH(s.lv)} ${escH(s.v)}${s.lt ? ` · ${escH(s.lt)} ${escH(s.t)}` : ''} · Em ${c.C} min ${escH(s.a)}</p>`;
+  h += `<p><b>${escH(b.titulo)}</b></p><table style="border-collapse:collapse"><thead><tr><th ${th}>${b.col}</th>${b.linhas[0].dias ? `<th ${thR}>Dias</th>` : ''}<th ${thR}>${escH(c.vol)}</th><th ${thR}>NS ${c.C} min</th><th ${thR}>Var. NS (p.p.)</th></tr></thead><tbody>`;
+  for (const x of b.linhas) { const w = x.sel ? 'font-weight:700;background:#F6F1FA;' : ''; const st = v => v.replace('style="', `style="${w}`); h += `<tr><td ${st(td)}>${x.sel ? '▶ ' : ''}${escH(x.lab)}</td>${x.dias ? `<td ${st(tdR)}>${x.dias}</td>` : ''}<td ${st(tdR)}>${escH(x.num)}</td><td ${st(tdR)}><b style="color:${COR_TEAMS[x.status]}">${escH(x.ns)}</b></td><td ${st(tdR)}>${escH(x.vns)}</td></tr>`; }
+  h += '</tbody></table>';
+  if (c.parcial) h += '<p>* <i>parcial</i></p>';
+  return h + `<p>Fonte: <a href="${APP_URL}">${APP_URL}</a></p></div>`;
+}
+// imagem: a mesma tela — mesmo período, filtro, seleção e colunas; com os números do período selecionado
+function svgImagem() {
+  const { ini, k } = janela(), cur = P[S.sel], prev = P[S.sel - 1], pg = pagina(), C = corteDe(), M = metaDe();
+  const solto = sv => sv.replace(/<rect class="col"[^>]*>.*?<\/rect>/g, '');
+  const gv = solto(chartVol(P, ini, k)), gn = solto(chartNS(P, ini, k)), st = sta(cur.ns);
+  const Wd = 390, y1 = 214, y2 = y1 + 22 + 252 + 16, H = y2 + 22 + 228 + 62;
+  const encaixa = (sv, y) => sv.replace(/<svg class="chart" viewBox="0 0 (\d+) (\d+)"[^>]*>/, (m0, w, h) => `<svg x="26" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">`);
+  const legV = pg === 'TOTAL' ? 'CO + TEL' : pg === 'MAN' ? 'humano + robô' : '';
+  const unidade = porUnid().toUpperCase();
+  const filtro = S.per === 'DIA' && S.wd >= 0 ? ` · só ${WDP[S.wd]}` : '';
+  const vs = prev ? `${cur.ns >= prev.ns ? '▲' : '▼'} ${pp(cur.ns - prev.ns)} vs ${vsRotulo(prev)}` : '';
+  const kv = pg === 'MAN' ? [['Manobras', fmt(cur.val.v)], [`Em ${C} min`, fmt(cur.val.a)], [`Acima de ${C} min`, fmt(cur.val.v - cur.val.a)]] : [['Recebidas', fmt(cur.val.v)], [cur.temMan ? 'Atend. + manobras' : 'Atendidas', fmt(cur.val.t)], [`Em ${C} min`, fmt(cur.val.a)]];
+  return { w: Wd, h: H, svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${Wd}" height="${H}" viewBox="0 0 ${Wd} ${H}" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif">
+  <defs><linearGradient id="gh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#52227a"/><stop offset=".6" stop-color="#642A90"/><stop offset="1" stop-color="#8549b5"/></linearGradient></defs>
+  <rect width="${Wd}" height="${H}" fill="#f5f3f8"/><rect width="${Wd}" height="58" fill="url(#gh)"/>
+  <text x="16" y="25" fill="#fff" font-size="16" font-weight="700">Nível de Serviço · ${escH(NOME_PG[pg])}</text>
+  <text x="16" y="44" fill="#fff" opacity=".85" font-size="12">${{ DIA: 'Dia', SEMANA: 'Semana', MES: 'Mês' }[S.per]}${escH(filtro)} · dados até ${ddmm(FIM)}/${FIM.slice(2, 4)}</text>
+  <rect x="12" y="70" width="${Wd - 24}" height="${H - 82}" rx="16" fill="#fff"/>
+  <text x="26" y="94" fill="#1f1530" font-size="14" font-weight="700">${escH(rotulo(cur))}<tspan fill="#9a90a8" font-size="11.5" font-weight="500">  ${escH(subRotulo(cur, S.sel === P.length - 1))}</tspan></text>
+  <text x="26" y="114" fill="#9a90a8" font-size="11" font-weight="700" letter-spacing=".4">NS ${C} MIN${pg === 'COE' ? ' · SOBRE RECEBIDAS' : cur.temMan ? ' · COM MANOBRA' : ''}${pg === 'TOTAL' ? (cur.soCo ? ' · SÓ CO' : cur.pre > 0 ? ` · TEL DESDE ${ddmm(TEL_INI)}` : '') : ''}</text>
+  <text x="26" y="152" fill="#1f1530" font-size="38" font-weight="750" letter-spacing="-1">${pct(cur.ns)}</text>
+  <text x="${Wd - 26}" y="130" text-anchor="end" fill="${COR_TEAMS[st]}" font-size="13" font-weight="700">${staTxt(cur.ns)} · meta ${pct0(M)}</text>
+  <text x="${Wd - 26}" y="150" text-anchor="end" fill="#5b5068" font-size="11.5">${escH(vs)}</text>
+  ${kv.map(([kk, v], j) => `<text x="${26 + j * 113}" y="176" fill="#9a90a8" font-size="10.5" font-weight="600">${kk}</text><text x="${26 + j * 113}" y="195" fill="#1f1530" font-size="15" font-weight="720">${v}</text>`).join('')}
+  <line x1="26" x2="${Wd - 26}" y1="${y1 - 4}" y2="${y1 - 4}" stroke="#e6e0ee"/>
+  <text x="26" y="${y1 + 12}" fill="#9a90a8" font-size="10.5" font-weight="700" letter-spacing=".4">${pg === 'MAN' ? 'MANOBRAS' : 'RECEBIDAS'} ${unidade}${legV ? ` (${legV})` : ''} E NS (LINHA)</text>
+  ${encaixa(gv, y1 + 22)}
+  <line x1="26" x2="${Wd - 26}" y1="${y2 - 4}" y2="${y2 - 4}" stroke="#e6e0ee"/>
+  <text x="26" y="${y2 + 12}" fill="#9a90a8" font-size="10.5" font-weight="700" letter-spacing=".4">NS ${C} MIN ${unidade} · META ${pct0(M)}</text>
+  ${encaixa(gn, y2 + 22)}
+  <text x="${Wd / 2}" y="${H - 40}" text-anchor="middle" fill="#9a90a8" font-size="10.5">${P.slice(ini, ini + k).some(p => !p.completo) ? '* período parcial (hachurado) · ' : ''}${APP_URL.replace('https://', '')}</text>
+  <text x="${Wd / 2}" y="${H - 25}" text-anchor="middle" fill="#9a90a8" font-size="10">números fictícios</text>
+  </svg>` };
+}
+async function pngDe({ svg, w, h }) {
+  const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+  try {
+    const img = new Image();
+    await new Promise((ok, erro) => { img.onload = ok; img.onerror = erro; img.src = url; });
+    const cv = document.createElement('canvas'); cv.width = w * 2; cv.height = h * 2;
+    const cx = cv.getContext('2d'); cx.scale(2, 2); cx.drawImage(img, 0, 0, w, h);
+    return await new Promise(r => cv.toBlob(r, 'image/png'));
+  } finally { URL.revokeObjectURL(url); }
+}
+async function copiarFormatado(html, plain) {
+  try {
+    if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+      await navigator.clipboard.write([new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }), 'text/plain': new Blob([plain], { type: 'text/plain' }) })]);
+      return true;
+    }
+  } catch (e) { /* tenta o método antigo */ }
+  const div = document.createElement('div'); div.contentEditable = 'true'; div.innerHTML = html;
+  div.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0'; document.body.appendChild(div);
+  const rg = document.createRange(); rg.selectNodeContents(div); const sl = getSelection(); sl.removeAllRanges(); sl.addRange(rg);
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  sl.removeAllRanges(); div.remove(); return ok;
+}
+async function copiarTexto(t) { try { await navigator.clipboard.writeText(t); return true; } catch (e) { return copiarFormatado(escH(t).replace(/\n/g, '<br>'), t); } }
+// "Resumo completo" (opção da folha de compartilhar): Dia + Semana + Mês da visão aberta, como o app fazia antes; imagem = últimos 7 dias
+function comoResumo(fn) {   // roda fn como se a tela estivesse em Dia, sem filtro, na data mais recente; depois volta ao estado da tela
+  const g = { per: S.per, wd: S.wd, sel: S.sel, fim: S.fim }, gP = P;
+  S.per = 'DIA'; S.wd = -1; P = periodos(); S.sel = P.length - 1; S.fim = S.sel;
+  try { return fn(); } finally { Object.assign(S, g); P = gP; }
+}
+function resumoMsg() {
+  const pg = pagina(), C = corteDe(), lim = { DIA: 7, SEMANA: 12, MES: 12 };
+  const vol = pg === 'MAN' ? 'Manobras' : 'Chamadas recebidas';
+  const bloco = (per, nome, col, plural, fem) => {
+    const vis = periodos(per, -1, pg).slice(-lim[per]).reverse();
+    return { titulo: `${nome} – ${fem ? 'últimas' : 'últimos'} ${vis.length} ${plural}`, col,
+      linhas: vis.map(p => ({ lab: rotuloMsg(p, per), dias: per === 'DIA' ? '' : `${p.dias.length}/${p.esperado}`, num: fmt(p.val.v), ns: pct(p.ns), status: sta(p.ns) })) };
+  };
+  const dias = periodos('DIA', -1, pg), ult = dias[dias.length - 1];
+  const blocos = [bloco('DIA', 'Diário', 'Dia', 'dias', false), bloco('SEMANA', 'Semanal', 'Semana', 'semanas', true), bloco('MES', 'Mensal', 'Mês', 'meses', false)];
+  return { titulo: `${vol} x NS (${C} min${ult && ult.temMan ? ' · com manobra' : ''}) · ${NOME_PG[pg]}`, vol, C, blocos,
+    parcial: blocos.some(b => b.linhas.some(x => /\*$/.test(x.lab) || (x.dias && x.dias.split('/')[0] !== x.dias.split('/')[1]))) };
+}
+function textoResumo() {
+  const c = resumoMsg(), L = [`📊 *${c.titulo}*`];
+  for (const b of c.blocos) {
+    const lw = Math.max(...b.linhas.map(x => x.lab.length)), nw = Math.max(...b.linhas.map(x => x.num.length));
+    L.push('', `*${b.titulo}*`, ...b.linhas.map(x => `▫️ ${x.lab.padEnd(lw)}${x.dias ? ' (' + x.dias + ')' : ''} → ${x.num.padStart(nw)} | *${x.ns}*`));
+  }
+  if (c.parcial) L.push('', '* _parcial_');
+  L.push('', 'Fonte: ' + APP_URL);
+  return L.join('\n');
+}
+function htmlResumo() {
+  const c = resumoMsg();
+  const th = 'style="text-align:left;padding:4px 12px 4px 0;border-bottom:1px solid #D5BFE7;color:#642A90"', thR = th.replace('text-align:left', 'text-align:right');
+  const td = 'style="padding:3px 12px 3px 0"', tdR = 'style="text-align:right;padding:3px 12px 3px 0"';
+  let h = `<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px"><p>📊 <b>${escH(c.titulo)}</b></p>`;
+  for (const b of c.blocos) {
+    h += `<p><b>${escH(b.titulo)}</b></p><table style="border-collapse:collapse"><thead><tr><th ${th}>${b.col}</th>${b.linhas[0] && b.linhas[0].dias ? `<th ${thR}>Dias</th>` : ''}<th ${thR}>${escH(c.vol)}</th><th ${thR}>NS ${c.C} min</th></tr></thead><tbody>`;
+    for (const x of b.linhas) h += `<tr><td ${td}>${escH(x.lab)}</td>${x.dias ? `<td ${tdR}>${x.dias}</td>` : ''}<td ${tdR}>${escH(x.num)}</td><td ${tdR}><b style="color:${COR_TEAMS[x.status]}">${escH(x.ns)}</b></td></tr>`;
+    h += '</tbody></table>';
+  }
+  if (c.parcial) h += '<p>* <i>parcial</i></p>';
+  return h + `<p>Fonte: <a href="${APP_URL}">${APP_URL}</a></p></div>`;
+}
+const msgWhats = () => S.shModo === 'resumo' ? textoResumo() : textoWhats();
+const msgTeams = () => S.shModo === 'resumo' ? htmlResumo() : htmlTeams();
+const msgSimples = () => msgWhats().replace(/\*(?!_)/g, '').replace(/_/g, '');
+const imgAtual = () => S.shModo === 'resumo' ? comoResumo(svgImagem) : svgImagem();
+async function abrirCompartilhar() {
+  if ($('#shBg')) return;
+  S.shModo = 'tela';
+  const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.id = 'shBg';
+  bg.innerHTML = `<div class="sheet shr" role="dialog" aria-modal="true" aria-label="Compartilhar"><div class="shtop"><h3>Compartilhar · ${escH(NOME_PG[pagina()])}</h3><button class="shx" id="shFechar">✕ Fechar</button></div>
+    <div class="seg shmodo" role="tablist" aria-label="O que compartilhar"><button role="tab" data-m="tela" class="on">O que está na tela</button><button role="tab" data-m="resumo">Resumo completo</button></div>
+    <div class="hint" id="shHint" style="margin:0 0 8px"></div>
+    <div class="shprev" id="shPrev"></div>
+    <div class="shrow"><button class="btn sec" id="shBaixar" disabled>Baixar imagem</button><button class="btn sec" id="shCopImg" disabled>Copiar imagem</button></div>
+    <div class="seg shtabs" role="tablist"><button role="tab" data-t="wa" class="on">WhatsApp</button><button role="tab" data-t="teams">Teams</button></div>
+    <div id="tabWa"><pre class="shmsg" id="shMsg"></pre><button class="btn" id="shEnviar">Enviar pelo WhatsApp</button><button class="btn sec" id="shCopiar">Copiar texto do WhatsApp</button></div>
+    <div id="tabTeams" hidden><div class="shteams" id="shTeams"></div><button class="btn" id="shTeamsCop">Copiar para o Teams</button>
+      <div class="hint">Copia com negrito, tabelas e link. No Teams, cole (Ctrl+V) na conversa ou no canal; para a imagem, use <b>Copiar imagem</b>.</div></div></div>`;
+  document.body.appendChild(bg);
+  const q = sel => bg.querySelector(sel);
+  let urlPrev = null, blob = null, geracao = 0;
+  const fechar = () => { bg.remove(); if (urlPrev) URL.revokeObjectURL(urlPrev); document.removeEventListener('keydown', esc); S.shModo = 'tela'; };
+  const esc = e => { if (e.key === 'Escape') fechar(); };
+  document.addEventListener('keydown', esc);
+  bg.addEventListener('click', e => { if (e.target === bg) fechar(); });
+  q('#shFechar').onclick = fechar;
+  bg.querySelectorAll('.shtabs button').forEach(b => b.onclick = () => {
+    bg.querySelectorAll('.shtabs button').forEach(x => x.classList.toggle('on', x === b));
+    q('#tabWa').hidden = b.dataset.t !== 'wa'; q('#tabTeams').hidden = b.dataset.t !== 'teams';
+  });
+  q('#shEnviar').onclick = () => window.open('https://wa.me/?text=' + encodeURIComponent(msgWhats()), '_blank');
+  q('#shCopiar').onclick = async () => toast(await copiarTexto(msgWhats()) ? 'Texto copiado.' : 'Não deu para copiar neste navegador.');
+  q('#shTeamsCop').onclick = async () => toast(await copiarFormatado(msgTeams(), msgSimples()) ? 'Copiado: cole no Teams.' : 'Não deu para copiar neste navegador.');
+  q('#shBaixar').onclick = () => { if (!urlPrev) return; const a = document.createElement('a'); a.href = urlPrev; a.download = S.shModo === 'resumo' ? `nivel-de-servico-${pagina().toLowerCase()}-resumo-${FIM}.png` : `nivel-de-servico-${pagina().toLowerCase()}-${S.per.toLowerCase()}-${P[S.sel].ini}.png`; document.body.appendChild(a); a.click(); a.remove(); };
+  q('#shCopImg').onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); toast('Imagem copiada.'); } catch (e) { toast('Este navegador não deixa copiar imagem: use Baixar imagem.'); } };
+  async function atualiza() {
+    const g = ++geracao;
+    bg.querySelectorAll('.shmodo button').forEach(x => x.classList.toggle('on', x.dataset.m === S.shModo));
+    q('#shHint').innerHTML = S.shModo === 'resumo'
+      ? 'Resumo completo de <b>' + escH(NOME_PG[pagina()]) + '</b>: Dia, Semana e Mês numa mensagem só; a imagem são os últimos 7 dias. Confira antes de enviar.'
+      : `Vai exatamente o que está na tela: <b>${escH(rotulo(P[S.sel]))}</b> · ${{ DIA: 'Dia', SEMANA: 'Semana', MES: 'Mês' }[S.per]}${S.per === 'DIA' && S.wd >= 0 ? ' · só ' + WDP[S.wd] : ''}. Confira antes de enviar.`;
+    q('#shMsg').textContent = msgWhats(); q('#shTeams').innerHTML = msgTeams();
+    q('#shPrev').innerHTML = '<div class="hint" style="padding:40px 0;text-align:center">Gerando a imagem…</div>';
+    q('#shBaixar').disabled = true; q('#shCopImg').disabled = true;
+    try {
+      const b = await pngDe(imgAtual());
+      if (!bg.isConnected || g !== geracao) return;
+      if (urlPrev) URL.revokeObjectURL(urlPrev);
+      blob = b; urlPrev = URL.createObjectURL(blob);
+      q('#shPrev').innerHTML = `<img id="shImg" src="${urlPrev}" alt="Imagem do painel para compartilhar">`;
+      q('#shBaixar').disabled = false; q('#shCopImg').disabled = false;
+    } catch (e) { if (g === geracao) q('#shPrev').innerHTML = '<div class="hint" style="padding:20px 0;text-align:center">Não deu para gerar a imagem neste navegador. A mensagem continua disponível.</div>'; }
+  }
+  bg.querySelectorAll('.shmodo button').forEach(b => b.onclick = () => { if (S.shModo !== b.dataset.m) { S.shModo = b.dataset.m; atualiza(); } });
+  await atualiza();
+}
+
+// ---------------- desenho ----------------
+let P = [];
+function render(anima) {
+  normalizaAba();
+  P = periodos();
+  if (S.alvo) {   // veio de outra aba/frente: a mesma data (ou o período que a contém); antes do início da série, o primeiro período
+    let i = -1; for (let j = 0; j < P.length; j++) if (P[j].ini <= S.alvo) i = j;
+    S.sel = Math.max(0, i); S.fim = null; S.alvo = null;
+  }
+  if (S.sel == null || S.sel >= P.length) S.sel = P.length - 1;
+  if (S.fim == null || S.fim >= P.length) S.fim = P.length - 1;
+  const k = Math.min(7, P.length);
+  if (S.sel > S.fim) S.fim = S.sel;
+  if (S.sel < S.fim - k + 1) S.fim = S.sel + k - 1;
+  S.fim = Math.max(k - 1, Math.min(P.length - 1, S.fim));
+  const ini = S.fim - k + 1;
+  document.querySelectorAll('.tabs [data-tab]').forEach(b => { b.hidden = (b.dataset.tab === 'MAN' && !DISP.MAN) || (b.dataset.tab === 'COE' && !DISP.COE); });
+  document.querySelectorAll('[data-tab]').forEach(b => { if (b.closest('.tabs')) { b.classList.toggle('on', b.dataset.tab === S.tab); b.setAttribute('aria-selected', b.dataset.tab === S.tab); } });
+  document.querySelectorAll('#segPer [data-per]').forEach(b => b.classList.toggle('on', b.dataset.per === S.per));
+  $('.sub').style.top = $('header').offsetHeight + 'px';
+  const m = $('#main');
+  m.classList.toggle('anima', !!anima);
+  m.innerHTML = (/[?&]dados=erro/.test(location.search) ? '<div class="banner bad small">Os dados publicados têm erros e foram ignorados — mostrando os últimos dados válidos.</div>' : '') + faixaBases() + seletorFrente() + cardNS(P, ini, k) + cardSistemas(P, ini, k) + cardComposicao(P) + cardTabela(P, ini, k) +
+    `<div class="footer">Nível de Serviço v${APP_VERSION} · Dados até ${ddmm(FIM)}/${FIM.slice(2, 4)} · publicado ${PUBLICADO} · <b>números fictícios</b> · repaginação (proposta)</div>`;
+  ligarSistemas(P, ini, k);
+  const bl = $('#bLimpar'); bl.disabled = naMaisRecente(); bl.setAttribute('aria-disabled', bl.disabled);
+  document.title = `Nível de Serviço · Repaginação · ${S.tab === 'B2C' ? (S.fr === 'TOTAL' ? 'B2C' : S.fr === 'CO' ? 'CO' : 'TEL') : S.tab === 'MAN' ? 'Manobra' : 'COE'} (demo)`;
+}
+// a data aberta é a mais recente? (compara com o último período sem filtro de dia da semana)
+function naMaisRecente() {
+  const todos = periodos(S.per, -1), ult = todos[todos.length - 1], cur = P[S.sel];
+  return !!cur && !!ult && cur.ini === ult.ini;
+}
+const reinicia = () => { S.sel = null; S.fim = null; S.todos = false; };
+
+// ---------------- ações ----------------
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-tab],[data-fr],[data-per],[data-wd],[data-act],[data-i],[data-demo]');
+  if (!b) { if (S.menu) { S.menu = false; render(false); } return; }
+  const d = b.dataset;
+  if (d.demo) { toast(`${d.demo}: fica igual ao app atual (só demonstração).`); return; }
+  if (d.tab) { if (S.tab !== d.tab) { S.alvo = P[S.sel] && P[S.sel].ini; S.tab = d.tab; S.menu = false; lembraAba(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); } return; }
+  if (d.fr) { if (S.tab !== 'B2C' || S.fr !== d.fr) { S.alvo = P[S.sel] && P[S.sel].ini; S.tab = 'B2C'; S.fr = d.fr; S.menu = false; lembraAba(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); } return; }
+  if (d.per) { if (S.per !== d.per) { S.per = d.per; S.wd = -1; S.menu = false; reinicia(); render(true); } return; }
+  if (d.wd != null) { const w = +d.wd; S.menu = false; if (w !== S.wd) { S.wd = w; reinicia(); render(true); } else render(false); return; }
+  if (d.i != null) { S.sel = +d.i; S.menu = false; render(false); return; }
+  if (d.act === 'menu') { S.menu = !S.menu; render(false); return; }
+  if (d.act === 'prev' && S.sel > 0) { S.sel--; render(false); return; }
+  if (d.act === 'next' && S.sel < P.length - 1) { S.sel++; render(false); return; }
+  if (d.act === 'limpar') { if (!naMaisRecente()) { S.wd = -1; S.menu = false; reinicia(); render(true); window.scrollTo({ top: 0, behavior: 'smooth' }); toast('Voltou para a data mais recente.'); } return; }
+  if (d.act === 'share') { abrirCompartilhar(); return; }
+  if (d.act === 'bases') { S.basesAberto = !S.basesAberto; render(false); return; }
+  if (d.act === 'todos') { S.todos = !S.todos; render(false); return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && S.menu) { S.menu = false; render(false); return; }
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowLeft' && S.sel > 0) { S.sel--; render(false); }
+  if (e.key === 'ArrowRight' && S.sel < P.length - 1) { S.sel++; render(false); }
+});
+// arrastar para o lado no card do NS também troca o período
+let x0 = null;
+document.addEventListener('touchstart', e => { x0 = e.target.closest('#main .card') && !e.target.closest('#cardSis') ? e.touches[0].clientX : null; }, { passive: true });
+document.addEventListener('touchend', e => {
+  if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(dx) < 60) return;
+  if (dx > 0 && S.sel > 0) { S.sel--; render(false); } else if (dx < 0 && S.sel < P.length - 1) { S.sel++; render(false); }
+}, { passive: true });
+let tt;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2200); }
+
+// ---------------- botão voltar do celular ----------------
+// Fecha o que estiver aberto, depois volta uma etapa; só no fim pergunta se quer sair.
+(function () {
+  if (!window.history || !history.pushState) return;
+  let saindo = false;
+  const armar = () => history.pushState({ ns: 'guarda' }, '');
+  history.replaceState({ ns: 'base' }, '');
+  armar();
+  function perguntarSair() {
+    const bg = document.createElement('div'); bg.className = 'sheet-bg'; bg.id = 'shSair';
+    bg.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sairT" style="max-width:420px;border-radius:18px;margin:auto">
+      <h3 id="sairT">Sair do Nível de Serviço?</h3>
+      <p style="margin:4px 0 14px;color:var(--ink2)">Toque em voltar de novo ou em Sair para fechar.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end">
+        <button id="sairNao" style="width:auto;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600">Ficar</button>
+        <button id="sairSim" style="width:auto;padding:9px 16px;border-radius:10px;border:0;background:var(--p700);color:#fff;font:inherit;font-weight:600">Sair</button>
+      </div></div>`;
+    bg.style.alignItems = 'center';
+    document.body.appendChild(bg);
+    const ficar = () => { bg.remove(); document.removeEventListener('keydown', esc); armar(); };
+    const esc = e => { if (e.key === 'Escape') { e.stopImmediatePropagation(); ficar(); } };
+    document.addEventListener('keydown', esc, true);
+    bg.addEventListener('click', e => { if (e.target === bg) ficar(); });
+    bg.querySelector('#sairNao').onclick = ficar;
+    bg.querySelector('#sairSim').onclick = sair;
+    bg.querySelector('#sairSim').focus();
+  }
+  function sair() {
+    saindo = true;
+    const s = document.getElementById('shSair'); if (s) s.remove();
+    history.back();                       // sai da página (no navegador, volta à página anterior)
+    setTimeout(() => { try { window.close(); } catch (e) {} }, 150);  // no app instalado sem página anterior
+  }
+  window.addEventListener('popstate', () => {
+    if (saindo) return;
+    if (document.getElementById('shSair')) { sair(); return; }          // voltar duas vezes = sair
+    const ov = document.querySelector('.sheet-bg');
+    if (ov) {                                                            // 1) fecha janela aberta (no detalhe, volta para a lista)
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      if (ov.isConnected && !ov.querySelector('.sheet')) ov.remove();
+      armar(); return;
+    }
+    if (S.menu) { S.menu = false; render(false); armar(); return; }    // 2) fecha o menu de dia da semana
+    if (S.basesAberto) { S.basesAberto = false; render(false); armar(); return; }  // 3) recolhe as bases
+    if (!naMaisRecente()) { $('#bLimpar').click(); armar(); return; }   // 4) volta para a data mais recente
+    perguntarSair();                                                     // 5) só agora pergunta
+  });
+})();
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+render(true);
+</script>
+</body></html>

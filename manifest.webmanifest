@@ -1,7 +1,7 @@
 {
-  "name": "NS Painel · B2C Suporte",
-  "short_name": "NS Painel",
-  "description": "Painel de nível de serviço (NS 5 min) do B2C Suporte por dia, semana e mês.",
+  "name": "Nível de Serviço · B2C Suporte",
+  "short_name": "Nível de Serviço",
+  "description": "Nível de Serviço do B2C Suporte (B2C, Manobra e COE) por dia, semana e mês — modelo da repaginação, com números fictícios.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,8 +10,21 @@
   "theme_color": "#642A90",
   "lang": "pt-BR",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
